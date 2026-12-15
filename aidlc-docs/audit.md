@@ -805,3 +805,57 @@
 **Context**: CONSTRUCTION - U1 complete
 
 ---
+
+## U2 Platform and engine integration - Functional Design - Approval prompt
+**Timestamp**: 2026-12-16T00:14:00Z
+**User Input**: (none yet)
+**AI Response**: Created u2-platform-engine-functional-design-plan.md with 11 questions (.env loading, missing key means scoring-only mode, in-memory MCP transport to the bundled demo engine, a 22-device fixture fleet, relative fixture time, free-text resolution rule, no partial scoring on unreadable evidence, audit references, transcript files, logs, engine unavailable at startup), each with a recommended answer. Generated domain-entities.md (settings after the scope change, events, transcript, engine contract types, demo engine, scoring service), business-rules.md (S1 to S5, E1 to E6, D1 to D7, C1 to C5) and business-logic-model.md (startup, scoring flow, the fixture fleet table with expected statuses, demo engine tools, catalog, misuse MS-4 and MS-6, properties TP-U2-1 to 3, traceability). Security Baseline: SECURITY-03 (structured logs), 05 (validation at settings and evidence boundaries), 09 (no secrets in output), 15 (fail closed at startup and per device) applicable and designed; web rules N/A after the scope change. No blocking findings.
+**AI Prompt**: "Functional Design complete for U2 Platform and engine integration. Request Changes, or Continue to Next Stage (NFR Requirements)?"
+**Context**: CONSTRUCTION - U2 Functional Design, Step 7
+
+---
+
+## U2 Platform and engine integration - Functional Design - Approval
+**Timestamp**: 2026-12-16T00:16:00Z
+**User Input**: "continue"
+**Status**: Approved
+**AI Response**: U2 Functional Design approved with Q1 to Q11 as recommended. Plan step 8 marked done; aidlc-state.md updated. Proceeding to U2 NFR Requirements.
+**Context**: CONSTRUCTION - U2 Functional Design approved
+
+---
+
+## U2 Platform and engine integration - NFR Requirements - Approval prompt
+**Timestamp**: 2026-12-16T00:24:00Z
+**User Input**: (none yet)
+**AI Response**: Verified the open fastmcp risk from tech-env.md with a throwaway script outside the repository (fastmcp 4.2.10, Python 3.12): the in-memory client returns structured results and tool errors verbatim, and fastmcp prints its own error log line. Created u2-platform-engine-nfr-requirements-plan.md (7 questions: fastmcp 4, pytest-asyncio, performance targets measured once, 0700/0600 records, 90% coverage for U2, architecture rules B2, B6, B8, silencing library logs in the terminal) with recommended answers; generated nfr-requirements.md (U2-NFR-1 to 10, Security Baseline compliance) and tech-stack-decisions.md (fastmcp, python-dotenv, pytest-asyncio, evidence from the check, options not chosen). No blocking findings.
+**AI Prompt**: "NFR Requirements complete for U2. Request Changes, or Continue to Next Stage (NFR Design)?"
+**Context**: CONSTRUCTION - U2 NFR Requirements, Step 7
+
+---
+
+## U2 Platform and engine integration - NFR Requirements - Approval
+**Timestamp**: 2026-12-16T00:27:00Z
+**User Input**: "continue"
+**Status**: Approved
+**AI Response**: U2 NFR Requirements approved with Q1 to Q7 as recommended. Plan step 5 marked done; aidlc-state.md updated. Proceeding to U2 NFR Design.
+**Context**: CONSTRUCTION - U2 NFR Requirements approved
+
+---
+
+## U2 Platform and engine integration - NFR Design - Approval prompt
+**Timestamp**: 2026-12-16T00:33:00Z
+**User Input**: (none yet)
+**AI Response**: Created u2-platform-engine-nfr-design-plan.md (5 categories evaluated; 5 questions: 10-second timeout with no retry, sink isolation, injected clock, no evidence cache, synchronous sinks) with recommended answers. Generated nfr-design-patterns.md (composition root, Protocol ports, fail-closed startup, per-call timeout, error translation, redact once at the bus, sink isolation, append-only records, quiet libraries, boundary validation, relative fixtures) and logical-components.md (modules, demo engine, test support, interfaces to U3). No blocking findings.
+**AI Prompt**: "NFR Design complete for U2. Request Changes, or Continue to Next Stage (Code Generation)?"
+**Context**: CONSTRUCTION - U2 NFR Design, Step 7
+
+---
+
+## U2 Platform and engine integration - NFR Design - Approval
+**Timestamp**: 2026-12-16T00:36:00Z
+**User Input**: "approved"
+**Status**: Approved
+**AI Response**: U2 NFR Design approved with Q1 to Q5 as recommended. Plan step 5 marked done; aidlc-state.md updated. Committing the U2 design stages; proceeding to U2 Code Generation Part 1.
+**Context**: CONSTRUCTION - U2 NFR Design approved
+
+---
