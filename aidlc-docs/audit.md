@@ -938,3 +938,48 @@
 **Context**: CONSTRUCTION - U3 Functional Design, Step 7
 
 ---
+
+## U3 Agent and terminal chat - Functional Design - Approval
+**Timestamp**: 2026-12-16T02:50:00Z
+**User Input**: "approved, continue to NFR requirements"
+**Status**: Approved
+**AI Response**: U3 Functional Design approved with Q1 to Q10 as recommended. Plan step 6 marked done; aidlc-state.md updated. Proceeding to U3 NFR Requirements.
+**Context**: CONSTRUCTION - U3 Functional Design approved
+
+---
+
+## U3 Agent and terminal chat - NFR Requirements - Approval prompt
+**Timestamp**: 2026-12-16T02:58:00Z
+**User Input**: (none yet)
+**AI Response**: Created u3-agent-terminal-nfr-requirements-plan.md (7 questions: openai 3.x as DEV-10, one built-in retry, per-call timeout and token cap, provider-default sampling, performance targets measured live once, coverage and a live smoke test in Build and Test, architecture rules B2 for openai, B7, adapted B4) with recommended answers. Generated nfr-requirements.md (U3-NFR-1 to 11, N/A categories, Security Baseline compliance) and tech-stack-decisions.md (openai, hand-written loop, threaded stdin reads, scripted fake model, options not chosen). No blocking findings.
+**AI Prompt**: "NFR Requirements complete for U3. Request Changes, or Continue to Next Stage (NFR Design)?"
+**Context**: CONSTRUCTION - U3 NFR Requirements, Step 7
+
+---
+
+## U3 Agent and terminal chat - NFR Requirements - Approval
+**Timestamp**: 2026-12-16T03:01:00Z
+**User Input**: "approved, continue to NFR design"
+**Status**: Approved
+**AI Response**: U3 NFR Requirements approved with Q1 to Q7 as recommended. Plan step 5 marked done; aidlc-state.md updated. Proceeding to U3 NFR Design.
+**Context**: CONSTRUCTION - U3 NFR Requirements approved
+
+---
+
+## U3 Agent and terminal chat - NFR Design - Approval prompt
+**Timestamp**: 2026-12-16T03:07:00Z
+**User Input**: (none yet)
+**AI Response**: Created u3-agent-terminal-nfr-design-plan.md (5 categories evaluated; 5 questions: fail-safe token counting, sequential tool calls, fixed error reasons, clean shutdown, one place builds model-facing text) with recommended answers. Generated nfr-design-patterns.md (capability boundary, facts before the model, untrusted-data envelope, bounded loop, error translation, one retry, output sanitizing, single terminal writer, non-blocking input, clean shutdown, scripted fake model; patterns not used) and logical-components.md (modules, entry point, README run section, live smoke script). No blocking findings.
+**AI Prompt**: "NFR Design complete for U3. Request Changes, or Continue to Next Stage (Code Generation)?"
+**Context**: CONSTRUCTION - U3 NFR Design, Step 7
+
+---
+
+## U3 Agent and terminal chat - NFR Design - Approval
+**Timestamp**: 2026-12-16T03:10:00Z
+**User Input**: "approved, continue to code generation"
+**Status**: Approved
+**AI Response**: U3 NFR Design approved with Q1 to Q5 as recommended. Plan step 5 marked done; aidlc-state.md updated. Committing the U3 design stages; proceeding to U3 Code Generation Part 1.
+**Context**: CONSTRUCTION - U3 NFR Design approved
+
+---

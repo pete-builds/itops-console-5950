@@ -23,7 +23,7 @@ loop exits)
 - [x] 4. Generate `domain-entities.md`, `business-rules.md`,
       `business-logic-model.md`
 - [x] 5. Validate traceability
-- [ ] 6. User approval at the gate
+- [x] 6. User approval at the gate (2026-12-16, "approved, continue to NFR requirements")
 
 ## Questions
 
