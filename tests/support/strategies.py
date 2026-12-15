@@ -33,7 +33,10 @@ from itops_console.baseline.models import (
 from itops_console.baseline.policy import parse_policy
 from tests.support.builders import NOW
 
-ages = st.floats(min_value=0, max_value=400, allow_nan=False)
+# Fresh reports (within 30 days) are common, so passing branches are reached often.
+ages = st.floats(min_value=0, max_value=30, allow_nan=False) | st.floats(
+    min_value=0, max_value=400, allow_nan=False
+)
 
 
 def stamps(now: datetime = NOW) -> st.SearchStrategy[datetime]:

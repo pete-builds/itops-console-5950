@@ -120,3 +120,117 @@ def package_files(subdir: str = "") -> list[Path]:
     """Every Python file in the package, or in one subdirectory of it."""
     root = PACKAGE / subdir if subdir else PACKAGE
     return sorted(root.rglob("*.py"))
+
+
+# B2: inside itops_console, only mcp/clients.py imports fastmcp (llm.py alone will import openai).
+B2_OWNERS = {"fastmcp": "mcp/clients.py", "openai": "llm.py"}
+
+# B6: only main.py constructs the shared components.
+B6_SHARED = {
+    "EventBus",
+    "ReadClient",
+    "ScoringService",
+    "TranscriptWriter",
+    "DemoEngine",
+    "create_server",
+    "LlmClient",
+    "AgentLoop",
+    "ToolRegistry",
+}
+
+# B8: only transcript.py opens transcript files (logs.py opens the log file); append only.
+B8_OPENERS = {"transcript.py", "logs.py"}
+
+
+def check_b2(source: str, relpath: str) -> list[str]:
+    """Violations of B2 for one module, given its path relative to itops_console/."""
+    tree = ast.parse(source)
+    return [
+        f"{relpath}:{line}: B2 allows importing {root} only in {owner}"
+        for line, root in _imported_roots(tree)
+        for lib, owner in B2_OWNERS.items()
+        if root == lib and relpath != owner
+    ]
+
+
+def check_b6(source: str, relpath: str) -> list[str]:
+    """Violations of B6: a shared component constructed outside main.py."""
+    if relpath == "main.py":
+        return []
+    tree = ast.parse(source)
+    return [
+        f"{relpath}:{line}: B6 allows constructing {fn} only in main.py"
+        for line, fn, _owner in _called_names(tree)
+        if fn in B6_SHARED
+    ]
+
+
+B8_DELETERS = {"unlink", "rmtree", "write_text", "write_bytes", "truncate"}
+B8_OS_DELETERS = {"remove", "rename", "replace", "unlink", "truncate"}
+
+
+def _names_in(node: ast.AST) -> set[str]:
+    out = set()
+    for sub in ast.walk(node):
+        if isinstance(sub, ast.Name):
+            out.add(sub.id)
+        elif isinstance(sub, ast.Attribute):
+            out.add(sub.attr)
+    return out
+
+
+def _mode(call: ast.Call, position: int) -> str | None:
+    node: ast.expr | None = call.args[position] if len(call.args) > position else None
+    for kw in call.keywords:
+        if kw.arg == "mode":
+            node = kw.value
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    return None
+
+
+def check_b8(source: str, relpath: str) -> list[str]:
+    """Violations of B8, read from the syntax tree (comments cannot satisfy it).
+
+    Files may be opened only in transcript.py and logs.py; transcript files only
+    for appending (os.open with O_APPEND and never O_TRUNC, fdopen/open mode "a");
+    nothing in the package may delete, rename or rewrite a file.
+    """
+    tree = ast.parse(source)
+    name = relpath.rsplit("/", 1)[-1]
+    problems = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        fn = node.func
+        fname = (
+            fn.id
+            if isinstance(fn, ast.Name)
+            else fn.attr
+            if isinstance(fn, ast.Attribute)
+            else None
+        )
+        owner = (
+            fn.value.id
+            if isinstance(fn, ast.Attribute) and isinstance(fn.value, ast.Name)
+            else None
+        )
+        line = node.lineno
+        if fname in B8_DELETERS or (owner in {"os", "shutil"} and fname in B8_OS_DELETERS):
+            problems.append(f"{relpath}:{line}: B8 forbids deleting or rewriting files ({fname})")
+        is_open = fname == "open" and owner in {None, "os"}
+        is_fdopen = owner == "os" and fname == "fdopen"
+        if not (is_open or is_fdopen):
+            continue
+        if name not in B8_OPENERS:
+            problems.append(f"{relpath}:{line}: B8 forbids opening files here")
+            continue
+        if name != "transcript.py":
+            continue
+        if owner == "os" and fname == "open":
+            flags = _names_in(node.args[1]) if len(node.args) > 1 else set()
+            if "O_APPEND" not in flags or "O_TRUNC" in flags:
+                problems.append(f"{relpath}:{line}: B8 requires O_APPEND and no O_TRUNC")
+        elif _mode(node, 1) != "a":
+            problems.append(f"{relpath}:{line}: B8 requires transcript files opened in mode 'a'")
+    return problems

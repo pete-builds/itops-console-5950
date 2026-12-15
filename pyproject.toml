@@ -5,13 +5,16 @@ description = "A local AI assistant that explains why a computer fails an endpoi
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "fastmcp>=4,<5",
     "pydantic>=2.7,<3",
+    "python-dotenv>=1,<2",
     "pyyaml>=6,<7",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=9,<10",
+    "pytest-asyncio>=1,<2",
     "pytest-cov>=7,<8",
     "hypothesis>=6,<7",
     "ruff>=0.17,<0.18",
@@ -25,7 +28,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["itops_console"]
+packages = ["itops_console", "demo_engine"]
 
 [tool.ruff]
 line-length = 100
@@ -42,7 +45,7 @@ ignore = ["S101"]  # assert is how pytest tests are written
 
 [tool.mypy]
 python_version = "3.12"
-packages = ["itops_console"]
+packages = ["itops_console", "demo_engine"]
 disallow_untyped_defs = true
 warn_unused_ignores = true
 warn_redundant_casts = true
@@ -55,10 +58,12 @@ strict = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q --strict-markers"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.coverage.run]
 branch = true
-source = ["itops_console"]
+source = ["itops_console", "demo_engine"]
 
 [tool.coverage.report]
 fail_under = 85

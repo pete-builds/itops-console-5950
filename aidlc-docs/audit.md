@@ -859,3 +859,82 @@
 **Context**: CONSTRUCTION - U2 NFR Design approved
 
 ---
+
+## U2 Platform and engine integration - Code Generation Part 1 - Approval prompt
+**Timestamp**: 2026-12-16T00:40:00Z
+**User Input**: (none yet)
+**AI Response**: Created u2-platform-engine-code-generation-plan.md: 21 numbered steps (dependencies and .env.example, settings, events, transcript, logs, evidence adapter, read client, scoring service, composition root, demo engine fleet and server, tests by kind including the whole-fleet scoring test and MS-6 search, architecture rules B2, B6, B8, code summary, local gates and timing, review), story traceability. Application code at the workspace root in itops_console/ and demo_engine/.
+**AI Prompt**: "Code generation plan for U2 ready. Approve the plan to start generation, or request changes?"
+**Context**: CONSTRUCTION - U2 Code Generation Part 1, Step 6
+
+---
+
+## U2 Platform and engine integration - Code Generation Part 1 - Approval
+**Timestamp**: 2026-12-16T00:42:00Z
+**User Input**: "approved, start code generation"
+**Status**: Approved
+**AI Response**: U2 code generation plan approved; Part 1 marked complete. Starting Part 2 at Step 1.
+**Context**: CONSTRUCTION - U2 Code Generation plan approved
+
+---
+
+## U2 Platform and engine integration - Code Generation Part 2 - Progress
+**Timestamp**: 2026-12-16T01:30:00Z
+**User Input**: (none; executing the approved plan)
+**AI Response**: Executed plan steps 1 to 20. Problems found and fixed inside the approved design: a non-UTF-8 policy file crashed startup (now a stated reason, per C5); a U1 generator control test was flaky because of saved Hypothesis examples (now database-free, fixed seed, 5,000 tries; fresher generated ages); planted test keys tripped gitleaks (now built at runtime from plain words). Local run: ruff, mypy clean; 293 passed twice with the Hypothesis database deleted; 99% coverage; pip-audit and gitleaks clean; startup 0.27 s, scoring about 1 ms per device; all 22 fixture devices score as designed. Step 21: Codex still at its usage limit; independent fresh-context reviewer started.
+**Context**: CONSTRUCTION - U2 Code Generation Part 2
+
+---
+
+## U3 Agent and terminal chat - Functional Design - Drafted during U2 review
+**Timestamp**: 2026-12-16T01:45:00Z
+**User Input**: (standing instruction of 2026-12-15: "keep going while the review runs")
+**AI Response**: Drafted u3-agent-terminal-functional-design-plan.md (10 questions: command syntax, read-tool allowlist, same-device rule, one session per device, limits, system prompt, untrusted-data wrapper, terminal output, model outages, openai 3.x) and the three functional design documents while the U2 code review ran. Checked with a throwaway script outside the repository that openai 3.69.1 still offers chat completions with tools and the same error classes. U3 will not be presented for approval, and no U3 code will be written, before the U2 code gate is approved.
+**Context**: CONSTRUCTION - sequencing note
+
+---
+
+## U2 Platform and engine integration - Code Generation - Review findings and approval prompt
+**Timestamp**: 2026-12-16T01:55:00Z
+**User Input**: (none yet)
+**AI Response**: Independent read-only review (fresh context; Codex still at its usage limit) reported 13 findings. Design disagreements: settings problems not all collected (S2); refused per-device calls not audited (D6); evidence adapter in lax mode accepts epoch integers and strings for booleans (C2); malformed or missing list shapes from the engine raise raw errors or become empty lists, and startup catches only EngineError (C1, C5); a failing sink is reported only to stderr, never logged at ERROR (E6). Security: rotated log files created 0644 (NFR Q4); chmod 0700 applied to any user-named existing directory (could lock the repository with LOG_DIR=.). Reliability: logging setup errors crash startup (C5); handlers cleared without closing (descriptor leak); free text silently truncated by the client and length checked before trimming by the engine (D3). Tests: TP-U2-2 flaky when the generated secret is a prefix of "[redacted]"; the B8 check can be satisfied by a comment and misses write_text, unlink, remove, rename; missing tests for S2, E6 logging, rotation permissions, audit of refused calls; TP-U2-3 checks one field of one device. No secret leak and no path for engine data, including the DEMO-W-013 note, to change a score. Recommendation: Request Changes, accept all 13; design text first where a rule needs sharpening (C1, C2, D3, D6, E6, logging permissions), then regenerate affected code and tests.
+**AI Prompt**: "Code Generation complete for U2 with 13 review findings. Request Changes (fix through the workflow), or Continue to Next Stage (U3)?"
+**Context**: CONSTRUCTION - U2 Code Generation, Step 14
+
+---
+
+## U2 Platform and engine integration - Code Generation - Request Changes
+**Timestamp**: 2026-12-16T02:00:00Z
+**User Input**: "request changes, fix all 13 findings"
+**Status**: Changes requested
+**AI Response**: Accepted all 13. Design first (U2 business-rules.md: S2, C1, C2, C5, D3, D6, E6, new rule L1 for record permissions), then regenerate the affected code and tests, then rerun every gate.
+**Context**: CONSTRUCTION - U2 Code Generation, change request
+
+---
+
+## U2 Platform and engine integration - Code Generation - Changes applied and approval prompt
+**Timestamp**: 2026-12-16T02:40:00Z
+**User Input**: (none yet)
+**AI Response**: Design updated first (business-rules.md S2, C1, C2, C5, D3, D6, E6; new L1 to L3, each marked "change 2026-12-16, review finding"). Regenerated only the affected code (settings.py, events.py, logs.py, transcript.py, new files.py, mcp/evidence.py, mcp/clients.py, main.py, demo_engine/server.py) and tests. Rerun: ruff, mypy clean; 323 passed twice with the Hypothesis database deleted; 99% coverage; a reverted D6 fix makes its new test fail; pip-audit and gitleaks clean. Code summary has the finding-by-finding table. Plan step 21 marked done.
+**AI Prompt**: "Code Generation for U2 updated with all 13 fixes. Request Changes, or Continue to Next Stage (U3)?"
+**Context**: CONSTRUCTION - U2 Code Generation, Step 14 (second presentation)
+
+---
+
+## U2 Platform and engine integration - Code Generation - Approval
+**Timestamp**: 2026-12-16T02:44:00Z
+**User Input**: "approved, continue to U3"
+**Status**: Approved
+**AI Response**: U2 code approved; U2 marked complete in aidlc-state.md. Committing and pushing U2, then presenting the U3 Functional Design drafted during the U2 review.
+**Context**: CONSTRUCTION - U2 complete
+
+---
+
+## U3 Agent and terminal chat - Functional Design - Approval prompt
+**Timestamp**: 2026-12-16T02:46:00Z
+**User Input**: (none yet)
+**AI Response**: Presenting u3-agent-terminal-functional-design-plan.md (Q1 to Q10 with recommended answers) and domain-entities.md, business-rules.md (T1 to T8, A1 to A10, P1 to P4), business-logic-model.md (terminal loop, one question, identity decision, MS-4 controls, properties TP-U3-1 to 3, traceability). Security Baseline: SECURITY-05 (input limits on commands and tool arguments), SECURITY-09 (no secrets in prompts or output), OWASP LLM01, LLM05, LLM06 controls designed; web rules N/A. No blocking findings.
+**AI Prompt**: "Functional Design complete for U3 Agent and terminal chat. Request Changes, or Continue to Next Stage (NFR Requirements)?"
+**Context**: CONSTRUCTION - U3 Functional Design, Step 7
+
+---

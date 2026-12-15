@@ -124,7 +124,7 @@ def test_tp9_inactive_device_is_clean_up_without_results(
 
 def test_g_scorable_generator_reaches_good_statuses() -> None:
     """Control for finding G: the biased generator really produces the statuses TP-2/TP-4 guard."""
-    from hypothesis import find
+    from hypothesis import find, settings
 
     policy = example_policy()
     for wanted in (
@@ -132,7 +132,11 @@ def test_g_scorable_generator_reaches_good_statuses() -> None:
         DeviceStatus.CERTIFIED_PENDING_VERIFICATION,
         DeviceStatus.HYGIENE_MET,
     ):
-        find(scorable_devices(), lambda ev, w=wanted: score_device(ev, policy, NOW).status is w)
+        find(
+            scorable_devices(),
+            lambda ev, w=wanted: score_device(ev, policy, NOW).status is w,
+            settings=settings(max_examples=5000, database=None, derandomize=True),
+        )
 
 
 _sources = st.lists(
