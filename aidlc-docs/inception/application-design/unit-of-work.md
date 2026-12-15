@@ -310,3 +310,60 @@ No blocking security findings.
 ### Resiliency Baseline
 
 Disabled (Q30 = B); skipped.
+
+---
+
+## Workflow change: Construction scope (2026-12-15)
+
+**Decided by**: the user, at the start of Construction (audit.md, "Session
+Resume - User answers", answer 3 = "Read-only core").
+**Why**: the plan assumed about three weeks of build time for one developer;
+about 25 hours remained before the final submission. The cut follows the
+stakeholder's 2026-11-18 advice to start read-only and non-dangerous, and the
+plan's own rule that the fleet summary drops first (FR-FLT-6). This is
+handled as "Adding/Removing Units" and "Skipping a Planned Stage" in
+`common/workflow-changes.md`.
+
+### Units after the change
+
+| Unit | Status | What remains |
+|---|---|---|
+| U1 Baseline core | **Kept, whole** | C1 to C4, the example policy, the scaffolding. CI keeps ruff, format, mypy, pytest with coverage, pip-audit and gitleaks; the SBOM step and the forbidden-terms check are deferred (the terms list is supplied out of band and does not exist yet) |
+| Risk spike S-1, S-2 | **S-1 dropped, S-2 folded into U3** | S-1 (fastmcp elicitation) only matters for approvals, which are dropped. S-2 (gateway tool calling) is checked by U3's live smoke test in Build and Test |
+| U2 Platform and engine integration | **Kept, slimmed to the read path** | C6 read client, C8 evidence adapter, C11 scoring service (`score_device` only), C26 settings, C27 events (read-path event kinds only), C28 transcript writer, C29 logging, C30 composition root (terminal only, no web server). **Dropped**: C7 act client, C9 approval store, C10 act guard |
+| U3 Agent and terminal chat | **Kept, read-only** | C12 to C15, C17 to C20. **Dropped**: the planner tool (`plan_remediation`), the `execute` command and `ChatSession.execute`; the agent still recommends a catalog fix in words (FR-AGT-4) |
+| U4 Web and approval page | **Dropped** | Nothing built. No web server runs |
+| U6 Scenario suite | **Dropped** | Nothing built |
+| U5 Fleet summary | **Dropped** (FR-FLT-6) | Nothing built |
+
+### New in U2: a bundled demo engine (stand-in for itops-mcp demo mode)
+
+The console was to run against the itops-mcp engine's demo mode, which is
+tracked in a separate private repository and does not exist on a fresh
+laptop (requirements section 6, Q14 = A). Without it the product cannot run
+for the demo or for a grader. U2 therefore also delivers `demo_engine/`: a
+small, read-only MCP server (fastmcp) over a fixture fleet of about 20
+devices (FR-DEMO-1), with timestamps generated relative to its start time
+(FR-DEMO-2). It implements only the read side of the section 6 contract:
+list in-scope devices, list inactive devices, resolve free text, normalized
+evidence per device, the remediation catalog, and per-system investigation
+tools. The console connects to it in the same process through fastmcp's
+in-memory transport, so the demo needs no engine, no tokens and no second
+terminal. It holds fixture data only and can change nothing. Live
+integration with the real engine is deferred, and FR-TOK-1 (engine tokens)
+is deferred with it.
+
+### Stories after the change
+
+- **Kept**: US-1.1 to US-1.13, US-4.2, US-5.1, US-5.3, US-5.4, US-5.6; MS-4,
+  MS-5, MS-6.
+- **Dropped**: US-2.1 to US-2.5 (plan, approve, execute), US-3.1 to US-3.4
+  (fleet), US-4.1 (transcript viewer), US-5.2 (web pages), US-5.5 (scenario
+  suite); MS-1, MS-2, MS-3 (web and approval misuse).
+
+Requirements and user stories are carried back to match what is built after
+Code Generation (final project Step 4), not edited now.
+
+### Build order after the change
+
+U1, then U2 (read path and demo engine), then U3, then Build and Test.

@@ -4,7 +4,7 @@
 - **Project Name**: itops-console
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-17T19:05:00Z
-- **Current Stage**: INCEPTION complete (2026-11-24). Class milestone reached: stopped before Construction. Next: CONSTRUCTION, U1 Baseline core Functional Design (no code). The risk spike (S-1, S-2) and all Code Generation Part 2 wait for the stakeholder gate (Session Notes).
+- **Current Stage**: CONSTRUCTION, U1 Baseline core, NFR Requirements (Functional Design approved 2026-12-15). Scope cut to the read-only core on 2026-12-15 (see Workflow change below). Stakeholder gate confirmed cleared by the user 2026-12-15.
 - **AI-DLC Version**: v1.0.1
 - **Rule Details Directory**: `.aidlc-rule-details/`
 
@@ -43,20 +43,28 @@
 - [x] Units Generation (approved 2026-11-24)
 
 ### Units of work (build order; see `aidlc-docs/inception/application-design/unit-of-work.md`)
-- [ ] Risk spike S-1 (fastmcp elicitation) and S-2 (gateway tool calling) - before U2 Functional Design; gated like code
+- [-] Risk spike S-1 (fastmcp elicitation) - DROPPED 2026-12-15 (approvals out of scope); S-2 (gateway tool calling) folded into U3's live smoke test in Build and Test
 - [ ] U1 Baseline core
-- [ ] U2 Platform and engine integration
-- [ ] U3 Agent and terminal chat
-- [ ] U4 Web and approval page
-- [ ] U6 Scenario suite
-- [ ] U5 Fleet summary (droppable, FR-FLT-6)
+- [ ] U2 Platform and engine integration (read path and bundled demo engine)
+- [ ] U3 Agent and terminal chat (read-only)
+- [-] U4 Web and approval page - DROPPED 2026-12-15
+- [-] U6 Scenario suite - DROPPED 2026-12-15
+- [-] U5 Fleet summary - DROPPED 2026-12-15 (FR-FLT-6)
+
+### Workflow change (2026-12-15)
+Construction scope cut to a read-only core by the user (audit.md "Session Resume - User answers"). Detail: `aidlc-docs/inception/application-design/unit-of-work.md`, section "Workflow change: Construction scope". Answer mode for Construction: recommended answers in every [Answer]: tag, approved or changed by the user at each stage gate.
+
+### Per-unit stage progress
+- U1: [x] Functional Design  [ ] NFR Requirements  [ ] NFR Design  [ ] Code Generation plan  [ ] Code Generation
+- U2: [ ] Functional Design  [ ] NFR Requirements  [ ] NFR Design  [ ] Code Generation plan  [ ] Code Generation
+- U3: [ ] Functional Design  [ ] NFR Requirements  [ ] NFR Design  [ ] Code Generation plan  [ ] Code Generation
 
 ### 🟢 CONSTRUCTION PHASE
 - [ ] Functional Design - EXECUTE (per unit)
 - [ ] NFR Requirements - EXECUTE (per unit, light)
 - [ ] NFR Design - EXECUTE (per unit)
 - [-] Infrastructure Design - SKIP (local only, no cloud)
-- [ ] Code Generation - EXECUTE (Part 2 gated on stakeholder check-in)
+- [ ] Code Generation - EXECUTE (stakeholder gate cleared 2026-12-15)
 - [ ] Build and Test - EXECUTE
 
 ### 🟡 OPERATIONS PHASE

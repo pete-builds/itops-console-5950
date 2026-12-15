@@ -655,3 +655,47 @@
 **Context**: INCEPTION complete; submission preparation
 
 ---
+
+## Session Resume - Construction start
+**Timestamp**: 2026-12-15T22:33:41Z
+**User Input**: "just get this done i need you to run this"
+**AI Response**: Resumed from aidlc-state.md: Inception complete, first unchecked item is the Construction unit list (risk spike, then U1 Baseline core Functional Design). Loaded the core workflow and the construction rule details (functional-design, nfr-requirements, nfr-design, code-generation, build-and-test) and common/workflow-changes.md. Found that no Construction work exists on GitHub main (2ee15a1) or in this clone. The final project is due 2026-12-16 23:59 (America/New_York). The execution plan assumed about three weeks of build time; about 25 hours remain. Asked four questions before any Construction stage.
+**AI Prompt**: (1) "Is the stakeholder gate cleared?" (2) "Start Construction from GitHub main?" (3) "Which scope should Construction be cut to? Read-only core (recommended): U1, a slim U2 without the act server or approvals, U3; drop U4, U5, U6. / Core plus approval page / Full plan" (4) "How do you want to answer the design questions at each gate? Batched dialogs (recommended) / Approve recommendations per gate"
+**Context**: CONSTRUCTION - session start; workflow change (scope) proposed
+
+---
+
+## Session Resume - User answers
+**Timestamp**: 2026-12-15T22:35:00Z
+**User Input**: (1) "this is a soo project we need to move forward with notes assume i have authority. work through issues to complete this " (2) "Start from main (Recommended)" (3) "Read-only core (Recommended)" (4) "Approve recommendations per gate"
+**Status**: Answered
+**AI Response**: (1) Recorded as the user's confirmation, on their own authority as a solo project, that the stakeholder gate before code is cleared; the stakeholder's 2026-11-18 advice (start read-only and non-dangerous) is what the chosen scope follows. (2) Construction starts from main. (3) Scope change accepted: see "Workflow change - Construction scope" below. (4) Answer mode for Construction: each stage's plan file carries the AI's recommended answer in every [Answer]: tag, marked "(recommended, approved at the gate)"; the user approves or changes them together with the stage's artifacts at the stage gate. Any change to an answer regenerates the affected artifacts before approval.
+**Context**: CONSTRUCTION - gate cleared, scope and answer mode decided
+
+---
+
+## Workflow change - Construction scope
+**Timestamp**: 2026-12-15T22:41:00Z
+**User Input**: (answer 3 above: "Read-only core (Recommended)")
+**AI Response**: Recorded the change as "Adding/Removing Units" and "Skipping a Planned Stage" (common/workflow-changes.md). Appended "Workflow change: Construction scope" to unit-of-work.md and execution-plan.md; updated aidlc-state.md. Kept: U1 whole; U2 slimmed to the read path (C6, C8, C11 score_device, C26 to C30) plus a bundled read-only demo engine (fastmcp, fixture fleet, in-memory transport) because the itops-mcp demo mode is in a separate private repository and absent on a fresh laptop; U3 without the planner tool and the execute command. Dropped: U4, U5, U6, risk spike S-1; S-2 folded into a live smoke test in Build and Test. FR-TOK-1 and live engine integration deferred. Requirements and stories to be carried back after Code Generation.
+**Context**: CONSTRUCTION - workflow change
+
+---
+
+## U1 Baseline core - Functional Design - Approval prompt
+**Timestamp**: 2026-12-15T22:52:00Z
+**User Input**: (none yet)
+**AI Response**: Created aidlc-docs/construction/plans/u1-baseline-core-functional-design-plan.md with 13 questions (evaluation order, zero day in stale data, vendor support source, 25H2 comparison, empty encryption record, third-party severities, multi-destination backup, endpoint protection "not installed", patch-enrollment vs stopped reporting, scope vs class order, unverified on non-certified classes, policy limits, policy round trip), each with a recommended answer. Generated domain-entities.md, business-rules.md (R0 to R7, C1 to C9, P1 to P6) and business-logic-model.md (score_device flow, testable properties TP-1 to TP-9, MS-5 table, traceability). Security Baseline: SECURITY-05 (policy input validation, P1 to P5) and SECURITY-13 (safe_load) compliant; other rules N/A for pure business logic. PBT: properties identified (PBT-01 advisory, PBT-02 and 03 covered by TP-7 and TP-1 to TP-9).
+**AI Prompt**: "Functional Design complete for U1 Baseline core. Request Changes, or Continue to Next Stage (NFR Requirements)?"
+**Context**: CONSTRUCTION - U1 Functional Design, Step 7
+
+---
+
+## U1 Baseline core - Functional Design - Approval
+**Timestamp**: 2026-12-15T22:58:00Z
+**User Input**: "good job approved"
+**Status**: Approved
+**AI Response**: Functional Design for U1 approved with the recommended answers Q1 to Q13 as written. Plan step 8 marked done; aidlc-state.md updated. Proceeding to NFR Requirements for U1.
+**Context**: CONSTRUCTION - U1 Functional Design approved
+
+---

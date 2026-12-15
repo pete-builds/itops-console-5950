@@ -169,3 +169,16 @@ OPERATIONS
 - **Security Baseline**: no artifacts with security controls produced in this stage; all rules N/A here. The plan includes NFR Requirements and NFR Design so the security requirements get designed. No blocking findings.
 - **Property-Based Testing (Partial)**: N/A at this stage. Functional Design is included so properties can be identified.
 - **Resiliency Baseline**: disabled (Q30 = B); skipped.
+
+---
+
+## Workflow change: Construction scope (2026-12-15)
+
+The user cut Construction to a read-only core (audit.md, 2026-12-15). Units
+kept: U1 whole, U2 slimmed to the read path plus a bundled demo engine, U3
+without the planner and execute command. Units dropped: U4, U5, U6, and the
+risk spike S-1. Per-unit stages are unchanged for the kept units:
+Functional Design, NFR Requirements, NFR Design and Code Generation execute;
+Infrastructure Design stays skipped; Build and Test runs once at the end.
+Full detail: `aidlc-docs/inception/application-design/unit-of-work.md`,
+section "Workflow change: Construction scope".
