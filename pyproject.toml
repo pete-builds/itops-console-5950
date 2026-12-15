@@ -1,0 +1,66 @@
+[project]
+name = "itops-console"
+version = "0.1.0"
+description = "A local AI assistant that explains why a computer fails an endpoint security baseline."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic>=2.7,<3",
+    "pyyaml>=6,<7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9,<10",
+    "pytest-cov>=7,<8",
+    "hypothesis>=6,<7",
+    "ruff>=0.17,<0.18",
+    "mypy>=2,<3",
+    "types-PyYAML>=6,<7",
+    "pip-audit>=2,<3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["itops_console"]
+
+[tool.ruff]
+line-length = 100
+# Python files only: never reformat code blocks inside the AI-DLC Markdown documents.
+include = ["*.py", "*.pyi"]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101"]  # assert is how pytest tests are written
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B017"]
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["itops_console"]
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = "itops_console.baseline.*"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["itops_console"]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+skip_covered = true

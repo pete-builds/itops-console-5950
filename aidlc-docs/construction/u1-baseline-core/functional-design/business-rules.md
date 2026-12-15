@@ -12,14 +12,15 @@
 | R0.1 | Evaluation order inside a check: applicability, then "no record", then freshness, then the check's own rule. The first one that decides wins | Q1 |
 | R0.2 | Freshness is inclusive: age `<=` window is fresh; window plus any amount is stale. Age is `now - reported_at` | FR-RULE-0c |
 | R0.3 | A check listed in `skip_for_non_certified` is `not_applicable` for any class not in `certified_classes` | FR-CLS-4 |
-| R0.4 | After the rule decides, a `fail` from a source listed in `unreliable_sources` for the device's OS (and release, when `min_release` is set) becomes `unverified`, reason prefixed "source known to be unreliable:", `source_reliable = False`. Only `fail` changes | FR-RULE-0d, Q4 |
+| R0.4 | After the rule decides, a `fail` from a source listed in `unreliable_sources` for the device's OS (and release, when `min_release` is set) becomes `unverified`, reason prefixed exactly "source known to be unreliable: ", `source_reliable = False`, and the source's note added as the detail "unreliable source". Only `fail` changes. Sources are checked in order; one that does not apply (other check, other OS, release below `min_release`, or a release that cannot be compared) is skipped and the next one is checked (change 2026-12-15, review finding B, C) | FR-RULE-0d, Q4 |
 | R0.5 | Advisories and details never change an outcome | FR-RULE-0e |
 | R0.6 | Every result has a reason in plain words and a machine-readable `cause` | Q9 |
 
 Release comparison for R0.4 (Q4): `YYH1`/`YYH2` parses to (year, half).
 The source is unreliable when the device's release is greater than or equal
-to `min_release`. If either value does not parse, the source is treated as
-reliable and the detail "release not comparable: <value>" is added.
+to `min_release`. If either value does not parse, that source is treated as
+reliable, the detail "release not comparable: <value>" is added, and the
+remaining sources are still checked (review finding B).
 
 ## R1. Encryption (FR-RULE-1)
 
@@ -81,6 +82,10 @@ Windows 11 25H2 and later then pass through R0.4.
 | 4 | any `critical` or `high` patch published more than `grace` (14 days) ago | `fail` | `overdue_patch` |
 | 5 | otherwise | `pass` | `ok` |
 
+When step 2 decides `stale`, every finding with a zero-day vulnerability is
+still listed as the detail "zero-day in stale report" (Q2 applies to
+FR-RULE-6 as well as FR-RULE-5; change 2026-12-15, review finding A).
+
 Medium and low findings, and critical or high still in grace, are always
 listed as details (Q6).
 
@@ -123,9 +128,9 @@ ever completed.
 
 | ID | Rule | Source |
 |---|---|---|
-| P1 | Loaded with `yaml.safe_load` only; anything else that YAML can construct is refused | SEC-REQ-9 |
+| P1 | Loaded with `yaml.safe_load` only; anything else that YAML can construct is refused. Nesting too deep for the parser is refused as "policy file nests too deeply" (change 2026-12-15, review finding D) | SEC-REQ-9 |
 | P2 | File at most 64 KiB; unknown keys refused; `version` must be 1 | Q12 |
-| P3 | Day windows 1 to 365; timeouts 1 to 86,400; CVSS thresholds 0.0 to 10.0; strings at most 200 characters; at most 5,000 overrides; device IDs match `^[A-Za-z0-9._-]{1,64}$` | Q12 |
+| P3 | Day windows 1 to 365; timeouts 1 to 86,400; CVSS thresholds 0.0 to 10.0; strings at most 200 characters; at most 5,000 overrides; device IDs match `^[A-Za-z0-9._-]{1,64}$`. Types are strict: a number must be a YAML number and a flag a YAML boolean; `true` is not a number and `"30"` or `"no"` are not accepted (change 2026-12-15, review finding F) | Q12 |
 | P4 | `local_max_timeout_secs`, when set, is not above `max_timeout_secs` | consistency |
-| P5 | Every problem raises `PolicyError` whose `reason` names the key path and the problem, never the file's raw content | FR-POL-1 |
+| P5 | Every problem raises `PolicyError` whose `reason` names the key path and the problem, never the file's raw content. A key in the path is shown as written only when it is at most 64 printable characters; otherwise it is shown as `<key>`. The reason is at most 1,000 characters (change 2026-12-15, review finding E) | FR-POL-1 |
 | P6 | `dump_policy` then `parse_policy` returns an equal `Policy` | Q13, TST-PBT-3 |

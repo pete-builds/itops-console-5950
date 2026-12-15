@@ -17,3 +17,12 @@ htmlcov/
 .DS_Store
 .vscode/
 .idea/
+.hypothesis/
+coverage.xml
+dist/
+build/
+*.egg-info/
+
+# Runtime output (never committed)
+logs/
+transcripts/

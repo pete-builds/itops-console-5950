@@ -129,3 +129,23 @@ repository; changes to it are tracked there and referenced here.
 
 No API keys or other secrets are committed. Local settings live in `.env`,
 which is gitignored.
+
+## Development
+
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/). uv
+installs Python 3.12 itself if the laptop does not have it.
+
+```bash
+uv sync --locked          # install the locked, hash-checked dependencies
+uv run pytest --cov       # tests with coverage
+uv run ruff check .       # lint
+uv run ruff format --check .
+uv run mypy               # type checks (strict on itops_console/baseline)
+uv run pip-audit --skip-editable   # known-vulnerability scan of the lock
+```
+
+The same commands run in CI (`.github/workflows/ci.yml`) with the Hypothesis
+profile `ci` (derandomized), plus gitleaks over the full history.
+
+The baseline policy is data: `policy/baseline.example.yaml`. Change a
+threshold there and restart; no code change is needed.

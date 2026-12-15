@@ -735,3 +735,73 @@
 **Context**: CONSTRUCTION - U1 NFR Design approved
 
 ---
+
+## U1 Baseline core - Code Generation Part 1 - Approval prompt
+**Timestamp**: 2026-12-15T23:26:00Z
+**User Input**: (none yet)
+**AI Response**: Created aidlc-docs/construction/plans/u1-baseline-core-code-generation-plan.md: 20 numbered steps (project setup, models, policy, rules, certification, example policy, tests by kind including properties and architecture controls, code summary, uv.lock, CI workflow, README development section, local run of every gate, Codex review before the code gate), unit context, dependencies and story traceability. All application paths at the workspace root; only the code summary in aidlc-docs/.
+**AI Prompt**: "Code generation plan for U1 Baseline core ready. Approve the plan to start generation, or request changes?"
+**Context**: CONSTRUCTION - U1 Code Generation Part 1, Step 6
+
+---
+
+## U1 Baseline core - Code Generation Part 1 - Approval
+**Timestamp**: 2026-12-15T23:29:00Z
+**User Input**: "approved, start code generation"
+**Status**: Approved
+**AI Response**: U1 code generation plan approved. Code Generation Part 1 marked complete in aidlc-state.md. Starting Part 2 at Step 1.
+**Context**: CONSTRUCTION - U1 Code Generation plan approved
+
+---
+
+## U1 Baseline core - Code Generation Part 2 - Progress
+**Timestamp**: 2026-12-15T23:05:00Z
+**User Input**: (none; executing the approved plan)
+**AI Response**: Executed plan steps 1 to 19: project setup, models, policy, rules, certification, example policy, tests (162), architecture checks with controls, uv.lock, CI workflow pinned to SHAs, README development section, code summary. Local run: ruff, format, mypy clean; 162 passed with 100% line and branch coverage; planted boundary bug caught by 3 tests; pip-audit clean; gitleaks clean with a planted-key control. During generation ruff's formatter rewrote Python examples inside two Inception Markdown files (component-methods.md, docs/tech-env.md); both were restored from git and ruff was limited to Python files. Step 20: Codex was unavailable (usage limit, resets 20:16 local); an independent read-only reviewer with a fresh context was started instead.
+**Context**: CONSTRUCTION - U1 Code Generation Part 2
+
+---
+
+## User instruction during U1 review
+**Timestamp**: 2026-12-15T23:12:00Z
+**User Input**: "keep going while the review runs and later lets do this ""a teammate follows the README on a laptop where the product has not been set up." For a solo project, cypher or the NixOS box is a good fresh machine for that test: clone, uv sync --locked, run the tests and the demo, all from the README alone. Do that after Build and Test, not now.""
+**AI Response**: Started U2 Functional Design while the U1 code review runs, at the user's instruction. This overlaps the U1 code gate: U2's design uses only U1 interfaces already approved in U1's design stages; U2 code generation will not start before the U1 code gate is approved. Recorded the fresh-machine README test (clone, uv sync --locked, tests, demo, on a second machine) as a Build and Test item, to run after Build and Test.
+**Context**: CONSTRUCTION - sequencing note; Build and Test addition
+
+---
+
+## U1 Baseline core - Code Generation - Review findings and approval prompt
+**Timestamp**: 2026-12-15T23:20:00Z
+**User Input**: (none yet)
+**AI Response**: Independent read-only review (fresh context; Codex unavailable) reported 10 findings against the approved design. Code disagrees with design: (A) a zero-day in a stale third-party report is not listed as a detail (Q2 covers FR-RULE-6 too); (B) one unparseable release stops the check of later unreliable sources (R0.4); (C) the unverified reason prefix differs from R0.4's exact text. Policy parsing (MS-5): (D) deeply nested YAML raises a raw RecursionError instead of PolicyError; (E) error reasons echo key names as written, including control characters and 5,000-character keys (P5); (F) pydantic lax mode accepts wrong types such as `freshness_days: true` and the string "30" (P3). Weak tests: (G) TP-2 and TP-4 generators never produce certified or hygiene_met devices; (H) TP-6 ignores min_release; (I) unsupported_os_fails false never tested; (J) prefix assertion too loose, no tests for A, D, E. Everything else (R0.1 to R7 order and boundaries, C1 to C9, Q9, P1, P2, P4, P6) matched the design. Recommendation: Request Changes, accepting all ten; design first for A (R5 table), D and F (P1, P3, P5), then regenerate the affected code and tests.
+**AI Prompt**: "Code Generation complete for U1 Baseline core, with 10 review findings. Request Changes (fix the findings through the workflow), or Continue to Next Stage (U2)?"
+**Context**: CONSTRUCTION - U1 Code Generation, Step 14
+
+---
+
+## U1 Baseline core - Code Generation - Request Changes
+**Timestamp**: 2026-12-15T23:24:00Z
+**User Input**: "request changes, fix all 10 findings"
+**Status**: Changes requested
+**AI Response**: Accepted findings A to J. Fixing through the workflow: design first (business-rules.md R0.4, R5, P1, P3, P5), then regenerate only the affected code (rules.py, policy.py) and tests, then rerun every gate.
+**Context**: CONSTRUCTION - U1 Code Generation, change request
+
+---
+
+## U1 Baseline core - Code Generation - Changes applied and approval prompt
+**Timestamp**: 2026-12-15T23:58:00Z
+**User Input**: (none yet)
+**AI Response**: Design updated first in business-rules.md (R0.4, R5, P1, P3, P5; each marked "change 2026-12-15, review finding X"); no upstream change needed (FR-RULE-0d, FR-RULE-6, FR-POL-1 already cover the intent). Regenerated only rules.py (A, B, C) and policy.py (D, E, F) and the affected tests (G to J). Rerun: ruff and mypy clean; 178 passed, coverage 99.7% (rules.py 100%); planted-bug controls fail TP-2 and the new TP-6 relabeling property as they should; gitleaks clean. Code summary updated with a finding-by-finding table. Plan step 20 marked done.
+**AI Prompt**: "Code Generation for U1 Baseline core updated with all 10 fixes. Request Changes, or Continue to Next Stage (U2)?"
+**Context**: CONSTRUCTION - U1 Code Generation, Step 14 (second presentation)
+
+---
+
+## U1 Baseline core - Code Generation - Approval
+**Timestamp**: 2026-12-16T00:02:00Z
+**User Input**: "approved, continue to U2"
+**Status**: Approved
+**AI Response**: U1 code approved. U1 marked complete in aidlc-state.md. Committing and pushing U1, then starting U2 Platform and engine integration, Functional Design.
+**Context**: CONSTRUCTION - U1 complete
+
+---

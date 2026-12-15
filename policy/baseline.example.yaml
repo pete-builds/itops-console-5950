@@ -1,0 +1,58 @@
+# Example endpoint security baseline policy.
+#
+# Rule values follow a real university's published compliance definitions
+# (see aidlc-docs/construction/u1-baseline-core/functional-design/business-rules.md).
+# Change a threshold here and restart: no code change is needed (FR-POL-3).
+# Loaded with yaml.safe_load; unknown keys and out-of-range values are refused.
+
+version: 1
+
+device_classes:
+  personal_productivity: {certify: true}
+  shared: {certify: false}
+  special_purpose: {certify: false}
+
+# Non-certified classes are not scored on these checks (still scored on the rest).
+non_certified_classes_skip: [screen_lock]
+
+checks:
+  encryption:
+    freshness_days: 30
+  screen_lock:
+    freshness_days: 30
+    max_timeout_secs: 1800            # official limit; 0 means never and fails
+    local_max_timeout_secs: 900       # stricter local rule, shown as an advisory
+    macos_enabled_only: true          # official macOS rule judges "enabled" only
+    macos_advisory_timeout_secs: 1800 # macOS timeouts above this are flagged
+  patch_enrollment:
+    checkin_days: 30
+  os_patching:
+    freshness_days: 30
+    grace_days: 30                    # security patches older than this fail
+    zero_day_cvss: 9.0                # KEV or CVSS at or above this fails at once
+    unsupported_os_fails: true
+  third_party_patching:
+    windows_inspection_days: 7
+    macos_inspection_days: 30
+    grace_days: 14
+    failing_severities: [critical, high]
+    zero_day_cvss: 9.0
+  endpoint_protection:
+    checkin_days: 14
+  backup:
+    last_connected_days: 30           # official rule
+    last_completed_advisory_days: 30  # advisory only, never changes the outcome
+
+unreliable_sources:
+  - check: screen_lock
+    os: macos
+    note: publisher marks macOS screen-lock data inaccurate
+  - check: os_patching
+    os: windows
+    min_release: 25H2
+    note: publisher marks Windows 11 25H2 and later patch status inaccurate
+
+# Per-device class overrides (device ID to class), for devices whose asset
+# record says "Unknown" (FR-CLS-2). The demo fleet uses one.
+class_overrides:
+  DEMO-W-014: shared
