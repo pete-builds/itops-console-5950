@@ -4,7 +4,7 @@
 - **Project Name**: itops-console
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-17T19:05:00Z
-- **Current Stage**: CONSTRUCTION, U1 Baseline core, NFR Requirements (Functional Design approved 2026-12-15). Scope cut to the read-only core on 2026-12-15 (see Workflow change below). Stakeholder gate confirmed cleared by the user 2026-12-15.
+- **Current Stage**: CONSTRUCTION, U1 Baseline core, Code Generation Part 1 planning (NFR Design approved 2026-12-15). Scope cut to the read-only core on 2026-12-15 (see Workflow change below). Stakeholder gate confirmed cleared by the user 2026-12-15.
 - **AI-DLC Version**: v1.0.1
 - **Rule Details Directory**: `.aidlc-rule-details/`
 
@@ -55,7 +55,7 @@
 Construction scope cut to a read-only core by the user (audit.md "Session Resume - User answers"). Detail: `aidlc-docs/inception/application-design/unit-of-work.md`, section "Workflow change: Construction scope". Answer mode for Construction: recommended answers in every [Answer]: tag, approved or changed by the user at each stage gate.
 
 ### Per-unit stage progress
-- U1: [x] Functional Design  [ ] NFR Requirements  [ ] NFR Design  [ ] Code Generation plan  [ ] Code Generation
+- U1: [x] Functional Design  [x] NFR Requirements  [x] NFR Design  [ ] Code Generation plan  [ ] Code Generation
 - U2: [ ] Functional Design  [ ] NFR Requirements  [ ] NFR Design  [ ] Code Generation plan  [ ] Code Generation
 - U3: [ ] Functional Design  [ ] NFR Requirements  [ ] NFR Design  [ ] Code Generation plan  [ ] Code Generation
 

@@ -699,3 +699,39 @@
 **Context**: CONSTRUCTION - U1 Functional Design approved
 
 ---
+
+## U1 Baseline core - NFR Requirements - Approval prompt
+**Timestamp**: 2026-12-15T23:06:00Z
+**User Input**: (none yet)
+**AI Response**: Created u1-baseline-core-nfr-requirements-plan.md (7 questions: Python 3.12 exactly, scoring under 5 ms measured once, coverage targets, strict mypy on baseline/, Hypothesis profiles, CI gates after the scope change, architecture rules B1 and B9 as ast tests), each with a recommended answer. Read current versions from PyPI. Generated nfr-requirements.md (U1-NFR-1 to 11, N/A categories, Security Baseline compliance) and tech-stack-decisions.md (runtime and development packages with capped ranges, build backend, CI, options not chosen). Security Baseline: SECURITY-05, 10, 13 compliant (planned); others N/A. No blocking findings.
+**AI Prompt**: "NFR Requirements complete for U1 Baseline core. Request Changes, or Continue to Next Stage (NFR Design)?"
+**Context**: CONSTRUCTION - U1 NFR Requirements, Step 7
+
+---
+
+## U1 Baseline core - NFR Requirements - Approval
+**Timestamp**: 2026-12-15T23:10:00Z
+**User Input**: "approved, continue to NFR design"
+**Status**: Approved
+**AI Response**: NFR Requirements for U1 approved with Q1 to Q7 as recommended. Plan step 6 marked done; aidlc-state.md updated. Proceeding to NFR Design for U1.
+**Context**: CONSTRUCTION - U1 NFR Requirements approved
+
+---
+
+## U1 Baseline core - NFR Design - Approval prompt
+**Timestamp**: 2026-12-15T23:16:00Z
+**User Input**: (none yet)
+**AI Response**: Created u1-baseline-core-nfr-design-plan.md: evaluated the five mandatory categories (resilience and scalability N/A with evidence; performance light; security and logical components apply) and asked 4 questions (no caching, validate only at the edges, rule table keyed by CheckName, ast-based architecture tests with controls), each with a recommended answer. Generated nfr-design-patterns.md (functional core, parse at the edge, immutable values, rule table, post-rule relabeling, fail-closed policy load, architecture tests with controls, deterministic property tests; patterns not used) and logical-components.md (modules, test support, CI; interfaces to U2 and U3). Security Baseline: SECURITY-05, 10, 13 compliant; others N/A. No blocking findings.
+**AI Prompt**: "NFR Design complete for U1 Baseline core. Request Changes, or Continue to Next Stage (Code Generation)?"
+**Context**: CONSTRUCTION - U1 NFR Design, Step 7
+
+---
+
+## U1 Baseline core - NFR Design - Approval
+**Timestamp**: 2026-12-15T23:20:00Z
+**User Input**: "approved, continue to code generation"
+**Status**: Approved
+**AI Response**: NFR Design for U1 approved with Q1 to Q4 as recommended. Plan step 6 marked done; aidlc-state.md updated. Proceeding to Code Generation Part 1 (planning) for U1.
+**Context**: CONSTRUCTION - U1 NFR Design approved
+
+---
