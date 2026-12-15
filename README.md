@@ -15,6 +15,17 @@ project.
 | **LLM in the product** | Claude Opus 5.5 through the university's OpenAI-compatible AI gateway; Claude Sonnet 5.5 for test runs; no offline mode in the MVP (requirements DEV-1) |
 | **Runs** | Locally on one laptop |
 
+### Review on a solo project
+
+This is a solo project, approved by the instructor on November 2, 2026, so
+there is no teammate to review designs or code. Codex (OpenAI's coding agent)
+is the independent reviewer: a different model, from a different vendor, than
+the agent that writes the code. Before I approve each unit's Code Generation
+gate, Codex reviews that unit's code and reports findings. It never edits
+files. I bring each finding I accept back into the AI-DLC session as a change
+request, so every fix goes through the workflow and is recorded in
+`aidlc-docs/audit.md`.
+
 ## Problem and why an LLM fits
 
 Organizations that manage hundreds of computers usually require each one to
