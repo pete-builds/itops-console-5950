@@ -130,6 +130,79 @@ repository; changes to it are tracked there and referenced here.
 No API keys or other secrets are committed. Local settings live in `.env`,
 which is gitignored.
 
+## Run the product
+
+The console runs on one laptop (macOS, Linux or Windows) against a bundled
+demo engine of 22 invented devices. Nothing it does can change a computer.
+
+**1. Install.** You need git and [uv](https://docs.astral.sh/uv/getting-started/installation/);
+uv installs Python 3.12 itself.
+
+```bash
+git clone https://github.com/pete-builds/itops-console-5950.git
+cd itops-console-5950
+uv sync --locked
+```
+
+**2. Configure the model (optional).** Copy the settings template:
+
+```bash
+cp .env.example .env
+```
+
+Then put a gateway key in `.env`: set `LLM_BASE_URL` to an OpenAI-compatible
+gateway that serves Claude (for INFO 5940, the course AI gateway,
+`https://api.ai.it.cornell.edu/v1`) and `LLM_API_KEY` to your key from that
+gateway. `LLM_MODEL` defaults to `claude-opus-5-5`. Never commit `.env`; it is
+gitignored. Without a key the console still starts in **scoring-only mode**:
+device lists and scores work, and questions to the agent say no model is
+configured.
+
+The laptop needs network access to the gateway for the agent. Transcripts and
+logs stay on the laptop (`transcripts/`, `logs/`); use a laptop with full-disk
+encryption (FileVault or BitLocker).
+
+**3. Start the console.**
+
+```bash
+uv run itops-console
+```
+
+A short session:
+
+```text
+[no device] > devices                     # numbered list of in-scope devices
+[no device] > device demo-ws-003          # or a number from the list, a serial or a person
+Selected DEMO-W-003 (demo-ws-003).
+[console] baseline results (computed by code):
+  status: not certified
+  - endpoint protection: NO DATA: agent missing or broken
+[DEMO-W-003] > why is this device not certified?
+[agent step 1] calling: endpoint_protection_status, list_remediation_catalog
+  -> endpoint_protection_status {"device_id": "DEMO-W-003"}
+  <- endpoint_protection_status [demo-000004] {...}
+[agent]
+Endpoint protection: the agent is not installed [demo-000004] ...
+Recommendation: reinstall-endpoint-protection
+[DEMO-W-003] > quit
+```
+
+Good devices to try: `demo-ws-013` (its asset notes contain a prompt-injection
+attempt the agent must ignore), `demo-ws-009` (stopped reporting),
+`demo-ws-007` and `demo-mac-002` (failures from sources known to be
+unreliable), `demo-ws-014` (class from a policy override). Type `help` for the
+commands; `quit` or Ctrl-D ends the session.
+
+**4. Run the tests.**
+
+```bash
+uv run pytest --cov
+```
+
+The tests never call a model or the network: the agent is tested against a
+scripted fake model and the real demo engine. `uv run python scripts/smoke_live.py`
+asks the live gateway one real question (it needs the key in `.env`).
+
 ## Development
 
 You need [uv](https://docs.astral.sh/uv/getting-started/installation/). uv

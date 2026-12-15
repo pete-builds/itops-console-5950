@@ -4,7 +4,7 @@
 - **Project Name**: itops-console
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-17T19:05:00Z
-- **Current Stage**: CONSTRUCTION, U3 Agent and terminal chat, Code Generation Part 1 planning (U1, U2 complete 2026-12-16). Scope cut to the read-only core on 2026-12-15 (see Workflow change below). Stakeholder gate confirmed cleared by the user 2026-12-15.
+- **Current Stage**: CONSTRUCTION, Build and Test (all three units complete 2026-12-16). See "Resume note" below.
 - **AI-DLC Version**: v1.0.1
 - **Rule Details Directory**: `.aidlc-rule-details/`
 
@@ -46,7 +46,7 @@
 - [-] Risk spike S-1 (fastmcp elicitation) - DROPPED 2026-12-15 (approvals out of scope); S-2 (gateway tool calling) folded into U3's live smoke test in Build and Test
 - [x] U1 Baseline core (2026-12-16)
 - [x] U2 Platform and engine integration (read path and bundled demo engine) (2026-12-16)
-- [ ] U3 Agent and terminal chat (read-only)
+- [x] U3 Agent and terminal chat (read-only) (2026-12-16)
 - [-] U4 Web and approval page - DROPPED 2026-12-15
 - [-] U6 Scenario suite - DROPPED 2026-12-15
 - [-] U5 Fleet summary - DROPPED 2026-12-15 (FR-FLT-6)
@@ -57,14 +57,14 @@ Construction scope cut to a read-only core by the user (audit.md "Session Resume
 ### Per-unit stage progress
 - U1: [x] Functional Design  [x] NFR Requirements  [x] NFR Design  [x] Code Generation plan  [x] Code Generation (approved 2026-12-16 after 10 review fixes)
 - U2: [x] Functional Design  [x] NFR Requirements  [x] NFR Design  [x] Code Generation plan  [x] Code Generation (approved 2026-12-16 after 13 review fixes)
-- U3: [x] Functional Design  [x] NFR Requirements  [x] NFR Design  [ ] Code Generation plan  [ ] Code Generation
+- U3: [x] Functional Design  [x] NFR Requirements  [x] NFR Design  [x] Code Generation plan  [x] Code Generation (approved 2026-12-16 after 12 review fixes)
 
 ### 🟢 CONSTRUCTION PHASE
-- [ ] Functional Design - EXECUTE (per unit)
-- [ ] NFR Requirements - EXECUTE (per unit, light)
-- [ ] NFR Design - EXECUTE (per unit)
+- [x] Functional Design - EXECUTE (per unit; U1, U2, U3 done)
+- [x] NFR Requirements - EXECUTE (per unit, light; U1, U2, U3 done)
+- [x] NFR Design - EXECUTE (per unit; U1, U2, U3 done)
 - [-] Infrastructure Design - SKIP (local only, no cloud)
-- [ ] Code Generation - EXECUTE (stakeholder gate cleared 2026-12-15)
+- [x] Code Generation - EXECUTE (stakeholder gate cleared 2026-12-15; U1, U2, U3 done)
 - [ ] Build and Test - EXECUTE (then: fresh-machine README test on a second machine, per the user 2026-12-15)
 
 ### 🟡 OPERATIONS PHASE
@@ -78,4 +78,25 @@ Construction scope cut to a read-only core by the user (audit.md "Session Resume
 - **Risk to carry into requirements.md**: the engine's new connectors and evidence tool may have to follow the forthcoming agent-core MCP template, with timing unknown. The console depends only on the MCP tool contract and recorded responses (Q14 = A), which insulates it. Topics for the call: build against the current itops-mcp or wait for the template; who builds the connectors; whether the class demo can run on fixtures alone.
 - **Resolved decision (2026-11-19)**: class project keeps the real-engine plan (Q14 = A); the stakeholder check-in gates all code. Q15 = A. Q16 = A. Q17 = A. Q18 = A. Q19 = A. Q20 = B (device list from the read server plus free text; code-side identity resolution). Q21 = C (assumption confirmed). Q22 = A. Q23 = B. Q24 = drop offline mode (gateway-only Claude; deviation from vision feature 13 and tech-env Ollama row). Q25 = N/A, Q26 resolved by Q24 (gateway path only). Q27 = A. Q28 = A. Q29 = A, Q30 = B, Q31 = B. requirements.md generated; awaiting approval. Next: User Stories (three personas, user-facing).
 - **Session 2026-11-24**: Application Design (Q6-Q9 = A) and Units Generation (Q1-Q5 = A) completed and approved; Inception complete. Questions were answered through multiple-choice dialogs; each answer is in its `[Answer]:` tag and in audit.md.
-- **Last updated**: 2026-11-24T18:38:00Z
+- **Last updated**: 2026-12-16T05:05:00Z
+
+## Resume note (2026-12-16, context reset after the U3 code gate)
+
+**Where things stand**
+- Construction scope: read-only core (U1, U2 slimmed plus bundled demo engine, U3); U4, U5, U6 dropped 2026-12-15 (see "Workflow change").
+- U1, U2, U3: every stage approved. Code, tests (452 passing, 98% coverage) and CI are on main.
+- Answer mode for every remaining stage: recommended answers in each plan file's [Answer]: tags; the user approves or changes them at the gate. Log every user input verbatim in audit.md.
+- Code review before each code gate: Codex (`codex exec --sandbox read-only`) if its usage limit has reset (it reset at 20:16 local on 2026-12-15); otherwise an independent fresh-context read-only reviewer. Findings go to the user at the gate; accepted findings are fixed design first, then code (README "Review on a solo project").
+
+**Next: Build and Test** (`.aidlc-rule-details/construction/build-and-test.md`)
+1. Instruction files are already drafted in `aidlc-docs/construction/build-and-test/`: build, unit, integration (6 scenarios), performance, security. Review them against the code, then run every instruction and record the real numbers.
+2. Write `build-and-test-summary.md` with the real results only, including anything that fails or could not run.
+3. Live gateway smoke test (risk S-2, integration scenario 5): `uv run python scripts/smoke_live.py`. BLOCKED until the user creates `.env` with `LLM_BASE_URL` and `LLM_API_KEY` (the user said 2026-12-16 they do not have it yet). If still missing, record "not run: no gateway key" in the summary. The demo video needs the key for the agent.
+4. Stop after Build and Test approval. Do not continue to Operations (final project brief).
+
+**After Build and Test**
+5. Fresh-machine README test (user request 2026-12-15): on a second machine (cypher or the NixOS box), clone, `uv sync --locked`, run the tests and the demo from the README alone; fix anything missing through the workflow.
+6. Carry-back (final project Step 4): execute `aidlc-docs/construction/plans/carry-back-plan.md` after the user approves it (requirements, stories, story map, and a dated "Changes after Construction" section in docs/vision.md and docs/tech-env.md).
+7. README: final pass for every Step 5 item (names and NetID, agent and AI-DLC version, the four overview areas, run instructions).
+
+**Deadline**: final submission Wed 2026-12-16 23:59 America/New_York (repo link and video link on Canvas).

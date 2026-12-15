@@ -234,3 +234,61 @@ def check_b8(source: str, relpath: str) -> list[str]:
         elif _mode(node, 1) != "a":
             problems.append(f"{relpath}:{line}: B8 requires transcript files opened in mode 'a'")
     return problems
+
+
+# B7: only chat/printer.py writes to the terminal; events.py keeps its stderr fallback (E6).
+# main.py prints its banner, startup errors and goodbye through the printer.
+B7_WRITERS = {"chat/printer.py", "events.py"}
+_STREAMS = {"stdout", "stderr"}
+
+
+def check_b7(source: str, relpath: str) -> list[str]:
+    """Violations of B7: print(), sys.stdout/stderr writes or imports of them elsewhere."""
+    if relpath in B7_WRITERS:
+        return []
+    tree = ast.parse(source)
+    problems = []
+    for node in ast.walk(tree):
+        if (
+            isinstance(node, ast.ImportFrom)
+            and node.module == "sys"
+            and any(a.name in _STREAMS for a in node.names)
+        ):
+            problems.append(f"{relpath}:{node.lineno}: B7 forbids importing sys streams here")
+        if not isinstance(node, ast.Call):
+            continue
+        fn = node.func
+        if isinstance(fn, ast.Name) and fn.id == "print":
+            problems.append(f"{relpath}:{node.lineno}: B7 forbids print() here")
+        if (
+            isinstance(fn, ast.Attribute)
+            and fn.attr in {"write", "writelines"}
+            and isinstance(fn.value, ast.Attribute)
+            and fn.value.attr in _STREAMS
+        ):
+            problems.append(f"{relpath}:{node.lineno}: B7 forbids writing to the terminal here")
+    return problems
+
+
+def check_b4(source: str, relpath: str) -> list[str]:
+    """Adapted B4: nothing under agent/ imports the MCP client package or fastmcp."""
+    if not relpath.startswith("agent/"):
+        return []
+    tree = ast.parse(source)
+    problems = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom):
+            module = node.module or ""
+            names = {a.name for a in node.names}
+            bad = (
+                module.startswith(("itops_console.mcp", "fastmcp"))
+                or (node.level > 0 and (module.startswith("mcp") or "mcp" in names))
+                or (module == "itops_console" and "mcp" in names)
+            )
+            if bad:
+                problems.append(f"{relpath}:{node.lineno}: B4 forbids agent/ importing mcp")
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name.startswith(("itops_console.mcp", "fastmcp")):
+                    problems.append(f"{relpath}:{node.lineno}: B4 forbids importing {alias.name}")
+    return problems
