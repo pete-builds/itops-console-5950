@@ -9,7 +9,7 @@ Applications mapping in `docs/tech-env.md`
 | Known-vulnerable dependencies (SECURITY-10) | `uv run pip-audit --skip-editable` | "No known vulnerabilities found" |
 | Secrets in history (SECURITY-09) | `gitleaks git . --no-banner` | "no leaks found" |
 | Secrets in the working tree | `gitleaks dir . --no-banner --max-target-megabytes 5` | "no leaks found" |
-| Control for the secret scan | Plant a fake AWS key in a throwaway repository and scan it | "leaks found: 1" |
+| Control for the secret scan | Plant a fake AWS key ID and secret in a throwaway repository, commit, and run `gitleaks git <dir>` | "leaks found: N" with N at least 1, exit code 1 |
 | Misuse stories in the suite | `uv run pytest -k "ms4 or ms6 or Misuse or misuse"` | All pass |
 | Architecture rules with controls | `uv run pytest tests/architecture` | All pass |
 

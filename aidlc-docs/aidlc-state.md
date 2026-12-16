@@ -4,7 +4,7 @@
 - **Project Name**: itops-console
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-17T19:05:00Z
-- **Current Stage**: CONSTRUCTION, Build and Test (all three units complete 2026-12-16). See "Resume note" below.
+- **Current Stage**: CONSTRUCTION, Build and Test: run complete 2026-12-16T00:05Z, awaiting approval. See "Resume note" below.
 - **AI-DLC Version**: v1.0.1
 - **Rule Details Directory**: `.aidlc-rule-details/`
 
@@ -65,7 +65,7 @@ Construction scope cut to a read-only core by the user (audit.md "Session Resume
 - [x] NFR Design - EXECUTE (per unit; U1, U2, U3 done)
 - [-] Infrastructure Design - SKIP (local only, no cloud)
 - [x] Code Generation - EXECUTE (stakeholder gate cleared 2026-12-15; U1, U2, U3 done)
-- [ ] Build and Test - EXECUTE (then: fresh-machine README test on a second machine, per the user 2026-12-15)
+- [ ] Build and Test (EXECUTE): all checks run 2026-12-16T00:05Z, summary written, AWAITING APPROVAL (then: fresh-machine README test on a second machine, per the user 2026-12-15)
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations (placeholder)
@@ -78,7 +78,7 @@ Construction scope cut to a read-only core by the user (audit.md "Session Resume
 - **Risk to carry into requirements.md**: the engine's new connectors and evidence tool may have to follow the forthcoming agent-core MCP template, with timing unknown. The console depends only on the MCP tool contract and recorded responses (Q14 = A), which insulates it. Topics for the call: build against the current itops-mcp or wait for the template; who builds the connectors; whether the class demo can run on fixtures alone.
 - **Resolved decision (2026-11-19)**: class project keeps the real-engine plan (Q14 = A); the stakeholder check-in gates all code. Q15 = A. Q16 = A. Q17 = A. Q18 = A. Q19 = A. Q20 = B (device list from the read server plus free text; code-side identity resolution). Q21 = C (assumption confirmed). Q22 = A. Q23 = B. Q24 = drop offline mode (gateway-only Claude; deviation from vision feature 13 and tech-env Ollama row). Q25 = N/A, Q26 resolved by Q24 (gateway path only). Q27 = A. Q28 = A. Q29 = A, Q30 = B, Q31 = B. requirements.md generated; awaiting approval. Next: User Stories (three personas, user-facing).
 - **Session 2026-11-24**: Application Design (Q6-Q9 = A) and Units Generation (Q1-Q5 = A) completed and approved; Inception complete. Questions were answered through multiple-choice dialogs; each answer is in its `[Answer]:` tag and in audit.md.
-- **Last updated**: 2026-12-16T05:05:00Z
+- **Last updated**: 2026-12-16T00:10:00Z
 
 ## Resume note (2026-12-16, context reset after the U3 code gate)
 
@@ -88,7 +88,9 @@ Construction scope cut to a read-only core by the user (audit.md "Session Resume
 - Answer mode for every remaining stage: recommended answers in each plan file's [Answer]: tags; the user approves or changes them at the gate. Log every user input verbatim in audit.md.
 - Code review before each code gate: Codex (`codex exec --sandbox read-only`) if its usage limit has reset (it reset at 20:16 local on 2026-12-15); otherwise an independent fresh-context read-only reviewer. Findings go to the user at the gate; accepted findings are fixed design first, then code (README "Review on a solo project").
 
-**Next: Build and Test** (`.aidlc-rule-details/construction/build-and-test.md`)
+**Next: Build and Test approval.** Steps 1 and 2 below are DONE (2026-12-16T00:05Z): `build-and-test-summary.md` holds the real results (452 passed, 97.98% coverage, all performance and security checks pass). Step 3 is still blocked on the gateway key. The step list stays for reference.
+
+**Build and Test steps** (`.aidlc-rule-details/construction/build-and-test.md`)
 1. Instruction files are already drafted in `aidlc-docs/construction/build-and-test/`: build, unit, integration (6 scenarios), performance, security. Review them against the code, then run every instruction and record the real numbers.
 2. Write `build-and-test-summary.md` with the real results only, including anything that fails or could not run.
 3. Live gateway smoke test (risk S-2, integration scenario 5): `uv run python scripts/smoke_live.py`. BLOCKED until the user creates `.env` with `LLM_BASE_URL` and `LLM_API_KEY` (the user said 2026-12-16 they do not have it yet). If still missing, record "not run: no gateway key" in the summary. The demo video needs the key for the agent.

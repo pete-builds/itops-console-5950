@@ -23,6 +23,8 @@ from datetime import UTC, datetime
 from demo_engine.fleet import DEVICES
 from itops_console.main import build, load_configuration, start, stop
 from itops_console.agent.tools import ToolRegistry
+from itops_console.baseline.certification import score_device
+from itops_console.mcp.evidence import to_device_evidence
 
 async def main():
     t0 = time.perf_counter()
@@ -39,7 +41,14 @@ async def main():
     for name in sorted(reg.names() - {"list_remediation_catalog"}):
         await reg.call("c", name, '{"device_id": "DEMO-W-003"}', "DEMO-W-003")
     print(f"tool call overhead {(time.perf_counter() - t2) / 7 * 1000:.2f} ms per call")
+    evidence = [to_device_evidence(await c.read.get_evidence(d.device_id)) for d in DEVICES]
     await stop(c)
+    now, rounds = datetime.now(UTC), 200
+    t3 = time.perf_counter()
+    for _ in range(rounds):
+        for e in evidence:
+            score_device(e, policy, now)
+    print(f"pure score_device {(time.perf_counter() - t3) / (rounds * len(evidence)) * 1000:.3f} ms per device")
 
 asyncio.run(main())
 EOF

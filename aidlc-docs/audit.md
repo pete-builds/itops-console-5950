@@ -1053,3 +1053,19 @@
 **Context**: CONSTRUCTION - U3 complete; context reset before Build and Test
 
 ---
+
+## Build and Test Stage
+**Timestamp**: 2026-12-16T00:10:00Z
+**User Input**: "Go to aidlc-docs/aidlc-state.md, find the first unchecked item, then go to the corresponding plan file and resume from that point."
+**Build Status**: Success
+**Test Status**: Pass for everything that can run offline; live gateway smoke test not run (no gateway key)
+**AI Response**: Resumed from the resume note in a fresh session. Reviewed the drafted instruction files against the code, then ran every instruction on commit 7c4919b (CI passed on the same commit). Build: uv sync --locked, uv build, the console starts and exits cleanly, ruff and mypy clean. Unit: 452 passed under both Hypothesis profiles, 97.98% coverage. Integration: scenarios 1 to 4 pass; scenario 5 not run (no LLM_API_KEY, smoke_live.py exit 2); scenario 6 is scheduled after this gate. Performance: pure scoring 0.011 ms, startup 0.090 s, scoring through the engine 1.04 ms, tool overhead 1.21 ms, all within target; the 60 s live target is not measured. Security: pip-audit and gitleaks (history and tree) clean; a planted-key control produced "leaks found: 2" and exit 1; misuse and architecture tests pass. Two instruction fixes: the performance script now measures pure score_device (it was in the table but not the script); the secret-scan control expects at least 1 leak, not exactly 1. Timestamp note: earlier entries from 2026-12-16T04:20Z to 05:05Z are about five hours ahead of the real clock; this entry uses the real UTC time.
+**Files Generated**:
+- build-and-test-summary.md
+- performance-test-instructions.md (updated)
+- security-test-instructions.md (updated)
+- build-instructions.md, unit-test-instructions.md, integration-test-instructions.md (reviewed, unchanged)
+**AI Prompt**: "Build and Test complete. Request Changes, or Approve and Continue?"
+**Context**: CONSTRUCTION, Build and Test, Step 9
+
+---
