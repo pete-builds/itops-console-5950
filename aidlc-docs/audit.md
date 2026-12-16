@@ -1156,3 +1156,11 @@
 **Context**: CONSTRUCTION complete; pre-submission requests
 
 ---
+
+## Codex review of the application code: unavailable
+**Timestamp**: 2026-12-16T01:20:21Z
+**User Input**: "run one Codex review once its usage limit resets ... one read-only review (codex exec --sandbox read-only) of the application code in itops_console/ and demo_engine/ against the approved design files in aidlc-docs/construction/; that is the review the README says Codex was meant to do. If it hits the limit again, try once more an hour later at most, then record that it was unavailable and stop. Do not change code from its findings"
+**AI Response**: Started at 01:20Z (8:20 PM ET), after the 8:16 PM ET reset seen earlier, on commit 1f4e25f: `codex exec --sandbox read-only` (codex-cli 0.172.0, model gpt-6.2-astra), with a prompt asking for departures from the approved U1 to U3 designs, missing security controls and plain bugs, no edits. Codex refused before reading any file: "You've hit your usage limit ... try again at Dec 19th, 2026 8:24 AM." The next reset is after the 2026-12-16 deadline, so the one retry the user allowed (an hour later at most) could not succeed and was not spent. Codex is recorded as UNAVAILABLE for this project: no findings exist, and none are claimed. The code reviews of record remain the three independent fresh-context reviews at the code gates (10, 13 and 12 findings). No code changed; the working tree was clean before and after the run.
+**Context**: CONSTRUCTION complete; pre-submission requests
+
+---

@@ -163,7 +163,9 @@ way: the brief requires it). Everything is pushed (231caa2 and later).
 - Item 2 DONE: NixOS line in README "Run the product", step 1.
 - Item 3 BLOCKED on the user's gateway key. Do not create `.env`; the user
   does. Then run the steps in item 3 above.
-- Next in this session: one read-only Codex review of `itops_console/` and
-  `demo_engine/` against the approved designs in `aidlc-docs/construction/`,
-  after Codex's usage limit resets. Findings are logged with a verdict each,
-  not fixed; the user decides.
+- Codex review (2026-12-16T01:20:21Z): UNAVAILABLE. One read-only run of
+  `itops_console/` and `demo_engine/` against the approved designs was
+  refused at the usage limit before reading any file; the next reset is
+  2026-12-19 08:24, after the deadline, so the allowed retry was not spent.
+  No findings exist. The README's account (three fresh-context Claude
+  reviews, Codex at its limit) stays accurate. See audit.md.
