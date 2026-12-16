@@ -1180,3 +1180,11 @@
 **Context**: CONSTRUCTION complete; pre-submission requests
 
 ---
+
+## Final video link added to the README
+**Timestamp**: 2026-12-16T20:47:51Z
+**User Input**: "https://www.youtube.com/watch?v=ZlcaJtBeFXw" (the final video, presentation then demo)
+**AI Response**: Added a "Final video" row with the link to the README's summary table, so the video is reachable from the repository as well as from the Canvas submission. Checked signed out: YouTube's public oEmbed lookup returned 200 with the video's title (control: a made-up video id returned 400). The recording is 11 min 26 s. No code changed.
+**Context**: CONSTRUCTION complete; pre-submission requests
+
+---

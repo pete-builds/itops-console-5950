@@ -16,6 +16,7 @@ project.
 | **Methodology** | AI-DLC v1.0.1 ([release](https://github.com/awslabs/aidlc-workflows/releases/tag/v1.0.1)) |
 | **LLM in the product** | Claude Opus 5.5 through the university's OpenAI-compatible AI gateway (setting `LLM_MODEL`); without a key the console runs in scoring-only mode; no offline mode (requirements DEV-1) |
 | **Runs** | Locally on one laptop |
+| **Final video** | [Presentation and demo on YouTube](https://www.youtube.com/watch?v=ZlcaJtBeFXw) (about 11 minutes) |
 
 ### Review on a solo project
 
