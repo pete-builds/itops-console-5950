@@ -1,8 +1,10 @@
 # itops-console
 
 A local AI assistant that helps IT support staff bring Windows and macOS
-computers up to an endpoint security baseline, and that never changes a
-computer without a person approving the exact action.
+computers up to an endpoint security baseline. The version built for the
+final project is read-only: it scores each computer against the baseline,
+explains why it fails, and recommends a reviewed fix, and it cannot change a
+computer.
 
 INFO 5940, Fall 2026: mid-semester milestone (AI-DLC Inception) and final
 project.
@@ -10,21 +12,23 @@ project.
 | | |
 |---|---|
 | **Team** | Pete Stergion, NetID `ps959` (solo project, approved in writing by the course instructor on November 2, 2026) |
-| **Coding agent** | Claude Code, running Claude Opus 5.5 |
+| **Coding agent** | Claude Code, running Claude Opus 5.5, for every stage and all code; code reviews by a separate read-only agent (see below) |
 | **Methodology** | AI-DLC v1.0.1 ([release](https://github.com/awslabs/aidlc-workflows/releases/tag/v1.0.1)) |
-| **LLM in the product** | Claude Opus 5.5 through the university's OpenAI-compatible AI gateway; Claude Sonnet 5.5 for test runs; no offline mode in the MVP (requirements DEV-1) |
+| **LLM in the product** | Claude Opus 5.5 through the university's OpenAI-compatible AI gateway (setting `LLM_MODEL`); without a key the console runs in scoring-only mode; no offline mode (requirements DEV-1) |
 | **Runs** | Locally on one laptop |
 
 ### Review on a solo project
 
 This is a solo project, approved by the instructor on November 2, 2026, so
-there is no teammate to review designs or code. Codex (OpenAI's coding agent)
-is the independent reviewer: a different model, from a different vendor, than
-the agent that writes the code. Before I approve each unit's Code Generation
-gate, Codex reviews that unit's code and reports findings. It never edits
-files. I bring each finding I accept back into the AI-DLC session as a change
-request, so every fix goes through the workflow and is recorded in
-`aidlc-docs/audit.md`.
+there is no teammate to review designs or code. Before I approve each unit's
+Code Generation gate, an independent reviewer reads that unit's code against
+its approved design and reports findings. It never edits files. The plan was
+Codex (OpenAI's coding agent), a different model from a different vendor.
+Codex was at its usage limit at all three code gates, so each review was done
+by a separate read-only Claude agent in a fresh context that had not written
+the code. The reviews found 10 (U1), 13 (U2) and 12 (U3) issues. I requested
+changes at each gate, and every accepted finding went back through the
+workflow, design first and then code, as recorded in `aidlc-docs/audit.md`.
 
 ## Problem and why an LLM fits
 
@@ -55,52 +59,70 @@ which machines are in scope, and never approves anything.
 
 ## How the LLM is integrated
 
-itops-console is an agent with tools. The agent (Claude Opus 5.5, called
-through the OpenAI-compatible gateway with the `openai` client) answers a
-technician's question by calling read-only tools on itops-mcp, a governed MCP
-server I own and built separately with Claude Code under my direction. The
-console's rule engine scores each check as pass, fail, no data, or stale, and
-marks results whose source is known to be unreliable. The agent then explains
-each failure from the evidence and recommends a fix from a catalog of
-reviewed remediation scripts. To act, it asks the itops-mcp act server to plan
-the fix, which changes nothing. The act server then requests a person's
-approval through MCP form elicitation, and the console shows that request on a
-screen listing every target computer and exactly which reviewed script will
-run. Only a person's click on that screen lets the action proceed, and the
-engine writes its audit record before anything runs. Every tool call the agent
-makes is shown in the transcript. Features that depend on the LLM: the
-investigation, the explanations, the recommendations, and the fleet summary's
-narrative. Features that deliberately do not: scoring, scope, and approval.
+itops-console is an agent with tools, in a terminal chat. When the technician
+picks a device, code (not the model) fetches its evidence and the rule engine
+scores all seven checks as pass, fail, no data, stale or not applicable,
+marking results whose source is known to be unreliable. Those scores go to
+the model as fixed facts. The agent (Claude Opus 5.5, called through the
+OpenAI-compatible gateway with the `openai` client in a hand-written loop, no
+agent framework) then answers the technician's questions by calling read-only
+MCP tools: seven per-system investigation tools (asset record, device
+management, vulnerability scan, patch tool, endpoint protection, backup,
+computer use) and the remediation catalog. It explains each failure from the
+evidence and recommends a reviewed fix from the catalog, or says that none
+exists. Code enforces the limits: only allowlisted tools, only the selected
+device, a step and token budget per question, and device data passed to the
+model as untrusted text so instructions hidden in it cannot steer the agent.
+Every tool call and result is printed and written to an append-only
+transcript. In this version the tools are served by a bundled read-only demo
+engine of invented devices that stands in for itops-mcp, a governed MCP server
+I own and built separately with Claude Code under my direction. Features that
+depend on the LLM: the investigation, the explanations and the
+recommendations. Features that deliberately do not: scoring, scope and device
+identity.
 
 This piece is the missing half of itops-mcp. The engine already separates
 reading from acting and asks for approval through elicitation, but in tests on
 2026-10-02 no available MCP client could carry that approval to a person: one
 truncated the form and hid the targets, one did not support the protocol
 revision, and the gateway dropped the approval fields. A client built for
-this one job is what makes the governed design usable.
+this one job is what makes the governed design usable. That approval half
+(plan, approve on a page, execute) is the next step after the course; it was
+deferred from this version (see Final scope).
 
-## Scope and feasibility
+## Final scope
 
-By the final deadline (December 16), the console will run on a laptop against
-the engine in demo mode with a fixture fleet of about 20 computers. A
-technician will be able to ask about any device and get every check scored
-with an explanation, see a fleet summary of which fixes would bring the most
-devices into compliance, and take a recommended fix through planning,
-approval and execution, with refusals shown verbatim. Success is measured,
-not asserted: the rule engine is tested at every boundary, tests prove that
-declining, cancelling, or closing the approval never runs anything, and a
-ten-scenario evaluation must get the cause and the fix right at least 8 times
-in 10. Out of scope: live connections to real systems (credentials never
-belong near a public repository), hosting for a team, and anything that lets
-the model write scripts or approve actions. The plan is achievable solo
-because the hard server-side parts (authentication, scope, the catalog, the
-approval protocol and the audit log) already exist in the engine; the
-remaining engine work (a CrashPlan backup connector, baseline evidence for
-the fixture fleet, and a demo mode) is planned for the first week of
-Construction, and the fleet summary is the first feature to drop if time runs
-short.
+**Built.** A read-only core in three units of work: U1, the baseline core
+(policy file, rule engine for seven checks, device class and status); U2,
+the platform (settings, events, transcripts, logs, the MCP read client, and
+a bundled read-only demo engine of 22 invented devices); and U3, the agent
+and terminal chat. A technician lists or names a device, sees every check
+scored with its reason, and asks the agent why it fails and what to do.
 
-## Collaboration plan
+**Deferred.** When Construction started on December 15, about 25 hours
+remained of a plan sized for three weeks. I cut the scope to the read-only
+core, following the stakeholder's advice to start read-only and
+non-dangerous and the plan's own rule that the fleet summary drops first.
+Deferred: planning, approval and execution of fixes; the approval and
+transcript web pages; the fleet summary; the ten-scenario evaluation; and
+live integration with the itops-mcp engine, which the bundled demo engine
+stands in for. The requirements and stories keep every deferred item,
+marked as deferred (`aidlc-docs/inception/`).
+
+**Measured.** 452 tests pass with 98% coverage: every rule boundary, all 22
+fixture devices reaching their designed status, prompt injection through
+device data, a tampered policy file, and secrets kept out of every record.
+A clean clone on a second Mac ran from these instructions in 21 seconds.
+Not yet measured: a live question to the real model through the gateway
+(`scripts/smoke_live.py`), and the agent's accuracy, because the evaluation
+suite was deferred. Full results:
+`aidlc-docs/construction/build-and-test/build-and-test-summary.md`.
+
+Out of scope, as planned: live connections to real systems (credentials
+never belong near a public repository), hosting for a team, and anything that
+lets the model write scripts or approve actions.
+
+## How I worked
 
 This is a solo project, approved in writing by the course instructor on November 2, 2026 (the approval covered IT-Ops-MCP; this console is its approval half), so the
 plan covers how the work is paced, reviewed, and communicated rather than how
@@ -115,6 +137,20 @@ changed because of it. I bring open questions to course office hours and
 communicate with course staff through Canvas. The engine lives in its own
 repository; changes to it are tracked there and referenced here.
 
+**What happened in Construction.** Construction ran on December 15 and 16.
+At its start I made three decisions, recorded in `aidlc-docs/audit.md`: the
+stakeholder gate before code was cleared on my own authority as a solo
+project; the scope was cut to the read-only core (see Final scope); and to
+fit the time left, the AI wrote its recommended answer into each design
+question, and I approved or changed them at each stage gate. Every unit went
+through Functional Design, NFR Requirements, NFR Design and Code Generation.
+At each of the three code gates I requested changes after the independent
+review (see Review on a solo project), and the unit was approved only after
+the fixes passed. Build and Test ran on the real code, and a fresh-machine
+run of these instructions on a second Mac replaced the teammate check the
+course asks for. Changes were then carried back to the requirements, user
+stories, vision and technical environment documents.
+
 ## Repository layout
 
 | Path | What it is |
@@ -125,7 +161,11 @@ repository; changes to it are tracked there and referenced here.
 | `CLAUDE.md` | AI-DLC v1.0.1 core workflow rules for Claude Code (a copy of `core-workflow.md`) |
 | `.aidlc-rule-details/` | AI-DLC v1.0.1 rule details |
 | `aidlc-docs/` | Everything AI-DLC generates, including `audit.md` and `aidlc-state.md` |
-| Repository root (from Construction on) | Application code; never inside `aidlc-docs/` |
+| `itops_console/` | The console: `baseline/` (U1 rule engine and policy), `mcp/` and the platform modules (U2), `agent/` and `chat/` (U3) |
+| `demo_engine/` | The bundled read-only demo engine: 22 invented devices behind MCP tools |
+| `policy/baseline.example.yaml` | The baseline policy, as data |
+| `tests/` | Unit, MCP, agent and architecture tests |
+| `scripts/smoke_live.py` | One live question to the real model through the gateway (needs a key) |
 
 No API keys or other secrets are committed. Local settings live in `.env`,
 which is gitignored.

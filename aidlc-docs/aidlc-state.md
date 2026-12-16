@@ -4,7 +4,7 @@
 - **Project Name**: itops-console
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-17T19:05:00Z
-- **Current Stage**: CONSTRUCTION complete (Build and Test approved 2026-12-16T00:08Z). Fresh-machine test done; carry-back executed, awaiting approval; then README final pass. See "Resume note" below.
+- **Current Stage**: CONSTRUCTION complete (Build and Test approved 2026-12-16T00:08Z). Fresh-machine test, carry-back and README pass done; README awaiting approval. Open: live gateway smoke test (needs a key), video. See "Resume note" below.
 - **AI-DLC Version**: v1.0.1
 - **Rule Details Directory**: `.aidlc-rule-details/`
 
@@ -98,7 +98,7 @@ Construction scope cut to a read-only core by the user (audit.md "Session Resume
 
 **After Build and Test**
 5. DONE 2026-12-16T00:10Z (cypher, 21 s, 452 passed; README sample session fixed). Fresh-machine README test (user request 2026-12-15): on a second machine (cypher or the NixOS box), clone, `uv sync --locked`, run the tests and the demo from the README alone; fix anything missing through the workflow.
-6. EXECUTED 2026-12-16T00:15Z, AWAITING APPROVAL (plan step 9; see audit.md). Carry-back (final project Step 4): execute `aidlc-docs/construction/plans/carry-back-plan.md` after the user approves it (requirements, stories, story map, and a dated "Changes after Construction" section in docs/vision.md and docs/tech-env.md).
-7. README: final pass for every Step 5 item (names and NetID, agent and AI-DLC version, the four overview areas, run instructions).
+6. DONE, approved 2026-12-16T00:14Z. Carry-back (final project Step 4): execute `aidlc-docs/construction/plans/carry-back-plan.md` after the user approves it (requirements, stories, story map, and a dated "Changes after Construction" section in docs/vision.md and docs/tech-env.md).
+7. DONE, AWAITING APPROVAL (see audit.md). README: final pass for every Step 5 item (names and NetID, agent and AI-DLC version, the four overview areas, run instructions).
 
 **Deadline**: final submission Wed 2026-12-16 23:59 America/New_York (repo link and video link on Canvas).

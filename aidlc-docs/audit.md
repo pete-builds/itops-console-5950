@@ -1104,3 +1104,21 @@
 **Context**: CONSTRUCTION, carry-back, step 9
 
 ---
+
+## Carry-back: Approval
+**Timestamp**: 2026-12-16T00:14:38Z
+**User Input**: "approved, keep moving"
+**Status**: Approved
+**AI Response**: Carry-back approved (plan step 9). Next: README final pass against the final project brief, Step 5.
+**Context**: CONSTRUCTION, carry-back approved
+
+---
+
+## README final pass (final project Step 5)
+**Timestamp**: 2026-12-16T00:16:10Z
+**User Input**: (none yet)
+**AI Response**: Checked README.md against every Step 5 item and corrected what no longer matched the built product. Names and NetID, agent and AI-DLC version: present; the coding agent row now states that code reviews were by a separate read-only agent. "Review on a solo project": corrected, because Codex was at its usage limit at all three code gates and every review was by a fresh-context read-only Claude agent (10, 13 and 12 findings). Four overview areas: problem unchanged; "How the LLM is integrated" rewritten for the read-only agent, its eight tools, the code-enforced limits and the bundled demo engine, with the approval half stated as deferred; "Scope and feasibility" replaced by "Final scope" (built, deferred and why, measured results, what is not yet measured); "Collaboration plan" renamed "How I worked", with the plan kept and a factual record of Construction added. Repository layout lists the code folders. Run instructions were already verified on a second machine. The intro sentence no longer claims an approval step. Edits are factual updates in the user's first-person voice; the user reviews them at this gate.
+**AI Prompt**: "README updated. Request Changes, or Approve?"
+**Context**: CONSTRUCTION, README final pass
+
+---
