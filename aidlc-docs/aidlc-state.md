@@ -4,7 +4,7 @@
 - **Project Name**: itops-console
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-17T19:05:00Z
-- **Current Stage**: CONSTRUCTION complete (Build and Test approved 2026-12-16T00:08Z). Fresh-machine test, carry-back and README pass done; README approved. Open: live gateway smoke test (needs a key), video. See "Resume note" below.
+- **Current Stage**: CONSTRUCTION complete (Build and Test approved 2026-12-16T00:08Z). Fresh-machine test, carry-back and README pass done; README approved. Live gateway smoke test passed 2026-12-16. Open: video. See "Resume note" below.
 - **AI-DLC Version**: v1.0.1
 - **Rule Details Directory**: `.aidlc-rule-details/`
 
@@ -161,8 +161,10 @@ way: the brief requires it). Everything is pushed (231caa2 and later).
   committing BEFORE reading it and reviews it on 2026-12-16; any requested
   changes come back through audit.md.
 - Item 2 DONE: NixOS line in README "Run the product", step 1.
-- Item 3 BLOCKED on the user's gateway key. Do not create `.env`; the user
-  does. Then run the steps in item 3 above.
+- Item 3 DONE (2026-12-16T15:12:34Z, NixOS workstation): the user created `.env`;
+  `smoke_live.py` passed (scenario 5, risk S-2 closed for `claude-opus-5-5`,
+  7.7 s). Recorded in build-and-test-summary.md, audit.md, README "Measured"
+  and requirements section 7. Practice run of the demo is next.
 - Codex review (2026-12-16T01:20:21Z): UNAVAILABLE. One read-only run of
   `itops_console/` and `demo_engine/` against the approved designs was
   refused at the usage limit before reading any file; the next reset is

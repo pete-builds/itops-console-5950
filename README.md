@@ -113,9 +113,10 @@ marked as deferred (`aidlc-docs/inception/`).
 fixture devices reaching their designed status, prompt injection through
 device data, a tampered policy file, and secrets kept out of every record.
 A clean clone on a second Mac ran from these instructions in 21 seconds.
-Not yet measured: a live question to the real model through the gateway
-(`scripts/smoke_live.py`), and the agent's accuracy, because the evaluation
-suite was deferred. Full results:
+A live question to the real model through the gateway
+(`scripts/smoke_live.py`) was answered in 7.7 seconds, with the agent calling
+two tools and citing their records. Not yet measured: the agent's accuracy,
+because the evaluation suite was deferred. Full results:
 `aidlc-docs/construction/build-and-test/build-and-test-summary.md`.
 
 Out of scope, as planned: live connections to real systems (credentials

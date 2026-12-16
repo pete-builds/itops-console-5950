@@ -1164,3 +1164,11 @@
 **Context**: CONSTRUCTION complete; pre-submission requests
 
 ---
+
+## Resume-note item 3: live gateway smoke test
+**Timestamp**: 2026-12-16T15:12:34Z
+**User Input**: "get itops-console demo-ready: update the repo, install and test, smoke-test the live model, record the result, do a timed practice run of the demo and fix the transcript to match. The only thing I do is put my gateway key in .env when you hand me the line for it. Do not change application code."
+**AI Response**: On the user's NixOS workstation the clone was fast-forwarded from 231caa2 to ead3b6b (clean tree); `uv sync --locked` worked and 452 tests passed. The user created `.env` (gitignored; the key was never shown to the session). First run of `scripts/smoke_live.py`: the gateway refused the key ("Invalid API key"); the console stopped the agent cleanly with "authentication failed (check LLM_API_KEY)" and the baseline scores still printed. The user replaced the key; the gateway's model list then answered 200 and included `claude-opus-5-5`. Second run: exit 0, `answered=True used_tools=True`, 7.7 s for the whole session. For DEMO-W-003 the agent called `endpoint_protection_status` and `list_remediation_catalog`, answered in 2 steps and 5,768 tokens, named endpoint protection (no data) as the only failing check and recommended `reinstall-endpoint-protection`, citing demo-000004 and demo-000005. Scenario 5 and the 60 s target (U3-NFR-9) pass; risk S-2 is closed for `claude-opus-5-5`. `claude-sonnet-5-5` was not run. No code changed.
+**Context**: CONSTRUCTION complete; pre-submission requests
+
+---

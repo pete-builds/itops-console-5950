@@ -609,7 +609,7 @@ real itops-mcp engine is not yet integrated.
 | Risk | Mitigation |
 |---|---|
 | Engine connectors and evidence tool may have to follow the forthcoming agent-core MCP server template, timing unknown | Console depends only on the contract (section 6) and recorded responses |
-| Tool calling through the gateway is untested | Verify early in Construction with a minimal tool call. *Construction:* still open; `scripts/smoke_live.py` is ready and needs a gateway key (Build and Test scenario 5) |
+| Tool calling through the gateway is untested | Verify early in Construction with a minimal tool call. *Construction:* closed 2026-12-16 for `claude-opus-5-5`: `scripts/smoke_live.py` passed, two tool calls and a cited answer in 7.7 s (Build and Test scenario 5). `claude-sonnet-5-5` not run |
 | fastmcp 4 client support for elicitation revision 2026-07-28 is unverified | Verify early in Construction against the engine's approval tests. *Construction:* moot; approvals deferred and spike S-1 dropped |
 | Demo needs network access to the gateway (DEV-1) | Scoring, approval and fleet numbers work without the model; README states the requirement |
 | Stakeholder advice to start read-only and non-dangerous | FR-REM-3: every remediation runs on the no-op demo runner; real devices out of MVP scope |
