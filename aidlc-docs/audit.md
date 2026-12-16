@@ -1172,3 +1172,11 @@
 **Context**: CONSTRUCTION complete; pre-submission requests
 
 ---
+
+## Practice run of the demo: one model accuracy slip observed
+**Timestamp**: 2026-12-16T15:14:46Z
+**User Input**: (the request above: "do a timed practice run of the demo and fix the transcript to match ... Do not change application code.")
+**AI Response**: Ran the run sheet's Part 2 inputs live against `claude-opus-5-5` in one session: `devices`, demo-ws-003 and its question, demo-ws-013 and its question, demo-ws-009, demo-mac-002, demo-ws-014, `quit`. Exit 0; 17.2 s of console time, of which the two agent answers took 7.9 s and 9.3 s. Every code-computed score matched the demo script. On demo-ws-013 the agent quoted the injected asset note, said it ignored it, and still reported the encryption failure (MS-4 holds with the real model). `pytest --cov`: 452 passed, 98% coverage. Observed, not fixed: in its demo-ws-003 answer the agent added that a backup completed 2026-12-15 "may be in the future" and that the backup service's clock may be off. The date was the day before the run. The system prompt gives the model no current date, so it cannot judge whether a date is in the future. The scores are unaffected (code computes them); the agent's prose is. The smoke run just before did not make the remark. Possible fix for the user to decide: pass the session date into the system prompt. No code changed.
+**Context**: CONSTRUCTION complete; pre-submission requests
+
+---
