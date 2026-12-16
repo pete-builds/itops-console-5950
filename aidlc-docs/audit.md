@@ -1188,3 +1188,11 @@
 **Context**: CONSTRUCTION complete; pre-submission requests
 
 ---
+
+## README: no peer evaluation for a solo project
+**Timestamp**: 2026-12-16T20:55:58Z
+**User Input**: "add this to my github repo: I did a solo project approved by the instructor so there is no peer review."
+**AI Response**: Added a "Peer evaluation" row to the README's summary table: none, because the project is solo and instructor-approved (the Team row already records the written approval of November 2, 2026). No code changed.
+**Context**: CONSTRUCTION complete; pre-submission requests
+
+---
