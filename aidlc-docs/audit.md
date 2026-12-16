@@ -1148,3 +1148,11 @@
 **Context**: CONSTRUCTION complete; pre-submission requests
 
 ---
+
+## Resume-note items 2 and 3: NixOS install line; gateway key blocked
+**Timestamp**: 2026-12-16T00:34:57Z
+**User Input**: (the instruction above: "then do item 2 ... Item 3 still waits for my key: record that it is blocked and stop.")
+**AI Response**: Item 2: README "Run the product", step 1, now says that uv is not installed on NixOS by default, to start with `nix shell nixpkgs#uv`, and that uv's own Python 3.12 runs through nix-ld (`programs.nix-ld.enable = true;`), as verified on the user's NixOS workstation (entry "User request: NixOS recording machine"). Item 3: BLOCKED on the user's gateway key. No `.env` exists and none was created; the live smoke test (`scripts/smoke_live.py`, scenario 5, risk S-2) is not run. Resume note in aidlc-state.md updated.
+**Context**: CONSTRUCTION complete; pre-submission requests
+
+---

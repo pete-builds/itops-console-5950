@@ -154,3 +154,16 @@ way: the brief requires it). Everything is pushed (231caa2 and later).
    lines to what the model really says.
 4. Timestamps: take every audit timestamp from `date -u`. Earlier estimated
    timestamps drifted ahead of the clock (see audit.md).
+
+**Status (2026-12-16T00:34:57Z, cypher session)**
+- Item 1 DONE, committed b057a12: README section "The engineering system
+  this run sat inside" and `docs/engineering-workflow.md`. The user approved
+  committing BEFORE reading it and reviews it on 2026-12-16; any requested
+  changes come back through audit.md.
+- Item 2 DONE: NixOS line in README "Run the product", step 1.
+- Item 3 BLOCKED on the user's gateway key. Do not create `.env`; the user
+  does. Then run the steps in item 3 above.
+- Next in this session: one read-only Codex review of `itops_console/` and
+  `demo_engine/` against the approved designs in `aidlc-docs/construction/`,
+  after Codex's usage limit resets. Findings are logged with a verdict each,
+  not fixed; the user decides.

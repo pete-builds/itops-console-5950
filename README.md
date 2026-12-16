@@ -208,7 +208,9 @@ The console runs on one laptop (macOS, Linux or Windows) against a bundled
 demo engine of 22 invented devices. Nothing it does can change a computer.
 
 **1. Install.** You need git and [uv](https://docs.astral.sh/uv/getting-started/installation/);
-uv installs Python 3.12 itself.
+uv installs Python 3.12 itself. On NixOS, uv is not installed by default:
+start with `nix shell nixpkgs#uv`. uv's own Python 3.12 runs there through
+nix-ld (`programs.nix-ld.enable = true;`), which is how this was tested.
 
 ```bash
 git clone https://github.com/pete-builds/itops-console-5950.git
