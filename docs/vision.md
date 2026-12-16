@@ -203,3 +203,49 @@ These are deliberately unresolved, for Requirements Analysis to settle.
    OpenAI-compatible gateway, and routine scenario-suite runs use Claude
    Sonnet 5.5 to control cost. Which Ollama model is the offline fallback,
    given tool-calling quality?
+
+## Changes after Construction (2026-12-16)
+
+*Added at the end of Construction (AI-DLC carry-back, final project Step 4).
+The text above is the Inception input and is left as written. Full record:
+`aidlc-docs/inception/requirements/requirements.md`, deviations DEV-1 to
+DEV-12.*
+
+**Scope.** On 2026-12-15, at the start of Construction, about 25 hours remained
+of a plan sized for three weeks. The scope was cut to a **read-only core**.
+This follows the stakeholder's advice of 2026-11-18 ("start read-only and
+non-dangerous") and the risk table's own rule that the fleet summary drops
+first. Nothing in the built product can change a computer, not even a demo
+runner: there is no act path at all.
+
+| # | Feature | After Construction |
+|---|---|---|
+| 1 to 3 | Policy as data, rule engine, device class handling | Built |
+| 4 | Chat interface | Built, in the terminal |
+| 5 to 7 | Agent loop, visible tool calls, per-check explanations | Built; tool calls go to the bundled demo engine, not itops-mcp. Not yet run against the real model |
+| 8 | Catalog recommendation | Built, in words only |
+| 9 | Fleet summary | Deferred |
+| 10 to 12 | Plan, approve, execute | Deferred |
+| 13 | Model by configuration, gateway or Ollama | Gateway only (decided in Requirements, DEV-1). Without a key the console runs in scoring-only mode |
+| 14 | Demo against a fixture fleet | Built as a bundled read-only demo engine: 22 invented devices, 20 in scope, in the same process; no runner |
+
+Also deferred: the transcript viewer page and the scenario suite.
+
+**Risks, as they stand.**
+
+- The engine risk (no backup connector, no demo mode) was avoided for the
+  demo: the console ships its own read-only demo engine. Live integration with
+  itops-mcp is deferred.
+- Wrong cause or fix: pass or fail still comes only from code. The explanation
+  and recommendation targets (8 of 10) are unmeasured, because the scenario
+  suite was deferred.
+- Prompt injection: tested with a fixture device whose notes carry injected
+  instructions; the score does not change and the agent cannot reach another
+  device or a tool outside the read-only allowlist.
+- The approval risks no longer apply: there is no approval or action.
+- Tool calling through the gateway is still untested; a smoke test is ready
+  and needs a gateway key.
+
+**Success metrics measured.** Rule engine: all 22 fixture devices reach their
+designed status; 452 tests, 97.98% coverage. Setup: a clean clone on a second
+Mac ran in 21 seconds without a gateway key.

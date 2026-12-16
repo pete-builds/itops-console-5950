@@ -1055,11 +1055,11 @@
 ---
 
 ## Build and Test Stage
-**Timestamp**: 2026-12-16T00:10:00Z
+**Timestamp**: 2026-12-16T00:06:00Z
 **User Input**: "Go to aidlc-docs/aidlc-state.md, find the first unchecked item, then go to the corresponding plan file and resume from that point."
 **Build Status**: Success
 **Test Status**: Pass for everything that can run offline; live gateway smoke test not run (no gateway key)
-**AI Response**: Resumed from the resume note in a fresh session. Reviewed the drafted instruction files against the code, then ran every instruction on commit 7c4919b (CI passed on the same commit). Build: uv sync --locked, uv build, the console starts and exits cleanly, ruff and mypy clean. Unit: 452 passed under both Hypothesis profiles, 97.98% coverage. Integration: scenarios 1 to 4 pass; scenario 5 not run (no LLM_API_KEY, smoke_live.py exit 2); scenario 6 is scheduled after this gate. Performance: pure scoring 0.011 ms, startup 0.090 s, scoring through the engine 1.04 ms, tool overhead 1.21 ms, all within target; the 60 s live target is not measured. Security: pip-audit and gitleaks (history and tree) clean; a planted-key control produced "leaks found: 2" and exit 1; misuse and architecture tests pass. Two instruction fixes: the performance script now measures pure score_device (it was in the table but not the script); the secret-scan control expects at least 1 leak, not exactly 1. Timestamp note: earlier entries from 2026-12-16T04:20Z to 05:05Z are about five hours ahead of the real clock; this entry uses the real UTC time.
+**AI Response**: Resumed from the resume note in a fresh session. Reviewed the drafted instruction files against the code, then ran every instruction on commit 7c4919b (CI passed on the same commit). Build: uv sync --locked, uv build, the console starts and exits cleanly, ruff and mypy clean. Unit: 452 passed under both Hypothesis profiles, 97.98% coverage. Integration: scenarios 1 to 4 pass; scenario 5 not run (no LLM_API_KEY, smoke_live.py exit 2); scenario 6 is scheduled after this gate. Performance: pure scoring 0.011 ms, startup 0.090 s, scoring through the engine 1.04 ms, tool overhead 1.21 ms, all within target; the 60 s live target is not measured. Security: pip-audit and gitleaks (history and tree) clean; a planted-key control produced "leaks found: 2" and exit 1; misuse and architecture tests pass. Two instruction fixes: the performance script now measures pure score_device (it was in the table but not the script); the secret-scan control expects at least 1 leak, not exactly 1. Timestamp note: the previous session's entries from 2026-12-16T00:14Z to 05:05Z are later than the real clock (this entry was written at about 00:06Z by `date -u`); they were estimated, not read from a clock, and are left as written. From this entry on, timestamps come from `date -u`.
 **Files Generated**:
 - build-and-test-summary.md
 - performance-test-instructions.md (updated)
@@ -1071,7 +1071,7 @@
 ---
 
 ## Build and Test Stage: Approval
-**Timestamp**: 2026-12-16T00:15:00Z
+**Timestamp**: 2026-12-16T00:08:00Z
 **User Input**: "approved, keep moving"
 **Status**: Approved
 **AI Response**: Build and Test marked complete. Per the resume note, not continuing to Operations. Next: the fresh-machine README test on a second machine (cypher), then the carry-back plan, then the README final pass.
@@ -1080,9 +1080,27 @@
 ---
 
 ## Fresh-machine README test (integration scenario 6)
-**Timestamp**: 2026-12-16T00:25:00Z
+**Timestamp**: 2026-12-16T00:10:00Z
 **User Input**: (none; user request of 2026-12-15, run under "keep moving")
 **AI Response**: Ran on cypher, a second Mac never set up for this project (uv 0.10.4), following README "Run the product" steps 1 to 4 only, from a fresh clone of c399059 with an empty uv cache. Install, settings template, a scripted session (devices, device demo-ws-003, a question in scoring-only mode, device demo-ws-013, help, quit) and the test suite all worked: 452 passed, 21 s total. A second run with no Python on the machine (empty uv Python directory, managed Python only) confirmed uv downloads CPython 3.12.12 itself; 452 passed, 20 s. One defect: the README sample session printed "Selected ..." before the baseline results and omitted the session and fetch lines; README sample corrected to the real output. The agent part of the sample is still unverified (no gateway key). Temporary directories on cypher deleted.
 **Context**: CONSTRUCTION, after Build and Test
+
+---
+
+## Carry-back plan: Approval
+**Timestamp**: 2026-12-16T00:11:00Z
+**User Input**: "Approve, run it (Recommended)" (to: "The carry-back plan ... Docs only, no code. Approve and run it?")
+**Status**: Approved
+**AI Response**: Executing carry-back-plan.md steps 1 to 8; step 9 is the user's final approval.
+**Context**: CONSTRUCTION, carry-back (final project Step 4)
+
+---
+
+## Carry-back: executed, awaiting approval
+**Timestamp**: 2026-12-16T00:15:00Z
+**User Input**: (none yet)
+**AI Response**: Carry-back plan steps 1 to 8 done. requirements.md: DEV-10 (openai 3), DEV-11 (read-only scope), DEV-12 (bundled demo engine); 33 requirements marked "Deferred (scope change 2026-12-15)" in place, none deleted; 45 Construction notes on kept requirements, each citing its design rule; new FR-AGT-7 (same-device rule, one session per device); section 6 gains a demo-engine status column; risks updated. stories.md: 15 stories marked deferred; 19 acceptance criteria ticked, each naming the test or recorded run that proves it; US-1.11 and US-1.12 items that need the real model left open; US-5.1 and US-5.6 criteria updated to the built product. Story map: status column and a dated section (18 + 3 built, 12 + 3 deferred). docs/vision.md and docs/tech-env.md: dated "Changes after Construction" sections; original text unchanged. Consistency checks in carry-back-plan.md. Timestamps of the three entries above were corrected in this session from values I had estimated ahead of the clock to `date -u` based values.
+**AI Prompt**: "Carry-back complete. Request Changes, or Approve and Continue (README final pass)?"
+**Context**: CONSTRUCTION, carry-back, step 9
 
 ---

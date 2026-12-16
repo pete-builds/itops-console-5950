@@ -454,3 +454,48 @@ def test_macos_judged_on_enabled_only_and_flagged_unreliable() -> None:
     assert result.outcome is Outcome.PASS
     assert result.source_reliable is False
 ```
+
+## Changes after Construction (2026-12-16)
+
+*Added at the end of Construction (AI-DLC carry-back, final project Step 4).
+The text above is the Inception input and is left as written. Full record:
+`aidlc-docs/inception/requirements/requirements.md`, deviations DEV-1 to
+DEV-12.*
+
+**Deployment, as built.** One Python process on the laptop. No web server,
+no Docker containers, no token issuer.
+
+| Process | Where | Address |
+|---|---|---|
+| itops-console: terminal chat, agent loop, rule engine | Python process on the laptop | terminal only |
+| Bundled demo engine (`demo_engine/`), read-only, 22 invented devices | Same process, fastmcp in-memory transport | none |
+| LLM | Claude Opus 5.5 through the university gateway, as above; `LLM_MODEL` setting | `https://api.ai.it.cornell.edu/v1` |
+
+The itops-mcp read and act servers, the token issuer, the Sonnet scenario
+runs and Ollama are not used. The gateway is still the only network
+destination, and tool calling through it is still untested
+(`scripts/smoke_live.py` is ready and needs a key).
+
+**Libraries.**
+
+- `openai` is `>=3,<4` (3.69.1 locked), not `>=1.50,<2`: the current major
+  (DEV-10).
+- FastAPI, Jinja2 and HTMX are not direct dependencies; no web page was built
+  (DEV-11). uvicorn and websockets still appear in `uv.lock` as dependencies
+  of fastmcp.
+- No other change: pydantic, pyyaml, fastmcp 4, python-dotenv; dev tools
+  pytest, pytest-asyncio, pytest-cov, hypothesis, ruff, mypy, pip-audit.
+
+**Repository layout.** No `app.py`, `security.py`, `mcp/approvals.py`,
+`templates/`, `static/` or `evals/`. Added: `demo_engine/` (the bundled
+engine), `itops_console/chat/` (terminal), `scripts/smoke_live.py`.
+
+**Security and CI.** CI runs ruff, format, mypy, tests with coverage,
+pip-audit with a locked, hash-checked install, and gitleaks over the full
+history, with Actions pinned to commit SHAs. Deferred: the SBOM step and the
+forbidden-terms check. The web controls (access token, CSRF, security
+headers) are deferred with the web pages. Transcript and log files are
+created with mode 0600.
+
+**Testing.** As planned, minus the web tests (no web pages) and the scenario
+suite. Agent behavior is tested with a scripted fake model.

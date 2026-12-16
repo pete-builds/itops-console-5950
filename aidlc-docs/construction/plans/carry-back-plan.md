@@ -23,26 +23,38 @@ how to do this step by step before executing."
 
 ## Steps
 
-- [ ] 1. `requirements.md`: add DEV-10 (openai 3) and DEV-11 (scope change)
+- [x] 1. `requirements.md`: add DEV-10 (openai 3) and DEV-11 (scope change)
       and DEV-12 (bundled demo engine) to the deviation table
-- [ ] 2. `requirements.md`: mark each dropped requirement "Deferred (scope
+- [x] 2. `requirements.md`: mark each dropped requirement "Deferred (scope
       change 2026-12-15)" in place, without deleting it, so the history stays
       readable
-- [ ] 3. `requirements.md`: update the kept requirements listed above with
+- [x] 3. `requirements.md`: update the kept requirements listed above with
       the Construction clarifications, each citing its design source
-- [ ] 4. `requirements.md` section 6: state which contract items the demo
+- [x] 4. `requirements.md` section 6: state which contract items the demo
       engine implements and which are deferred
-- [ ] 5. `stories.md`: mark dropped stories "Deferred (scope change)";
+- [x] 5. `stories.md`: mark dropped stories "Deferred (scope change)";
       update US-1.13, US-5.1, US-5.3, US-5.6 acceptance criteria to match the
       built product; tick the acceptance criteria that tests prove
-- [ ] 6. `unit-of-work-story-map.md`: mark dropped units' stories deferred
-- [ ] 7. `docs/vision.md` and `docs/tech-env.md`: the final project brief
+- [x] 6. `unit-of-work-story-map.md`: mark dropped units' stories deferred
+- [x] 7. `docs/vision.md` and `docs/tech-env.md`: the final project brief
       (Step 4) asks for them to be updated when scope or technology changed,
       and both did. Add a dated "Changes after Construction" section to each
       (vision: read-only scope, what was deferred and why; tech-env: openai 3,
       no web stack in the built product, bundled demo engine, CI gates
       deferred), leaving the original text in place so the Inception record
       stays readable
-- [ ] 8. Check every edited document for consistency with the code
+- [x] 8. Check every edited document for consistency with the code
       (requirement IDs still resolve; no story claims a dropped feature)
 - [ ] 9. User approval
+
+## Execution (2026-12-16T00:11Z to 00:14Z)
+
+Steps 1 to 8 done after the user approved the plan. Step 8 checks: every
+requirement ID cited in stories.md, the story map, vision.md and tech-env.md
+resolves in requirements.md; every test named in requirements.md and
+stories.md exists; every removed line in requirements.md reappears rewritten
+(nothing deleted); each new fact was checked against the code (settings
+defaults, 0600 file modes, 8 tool calls per turn, allowlist of 8 read tools,
+lock contents). One correction made during the check: DEV-11 first said no
+web dependencies ship; uvicorn and websockets arrive through fastmcp, so it
+now says no web framework is a direct dependency.
