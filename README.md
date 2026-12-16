@@ -151,6 +151,37 @@ run of these instructions on a second Mac replaced the teammate check the
 course asks for. Changes were then carried back to the requirements, user
 stories, vision and technical environment documents.
 
+## The engineering system this run sat inside
+
+I did not start this project from a blank prompt. Since January 2026 I have
+built my own system for working with coding agents, in a private workspace
+of about 3,700 commits. AI-DLC ran inside it. Its main parts:
+
+- **House rules the agent loads every session.** Verify before calling
+  anything done. Never claim "clean" without a control that proves the check
+  can fail. Code an agent writes carries a higher bar than code I write,
+  because there is more of it than I can read.
+- **Hooks that enforce what a written rule cannot.** 13 hook scripts run on
+  the agent's own actions. One refuses to end a turn until every repository
+  the turn edited passes its own CI's fast checks. One flags an em dash in
+  new prose the moment it is written.
+- **A verification standard** with four tiers, V0 to V3. Anything public or
+  irreversible is graded by a separate agent in a fresh context.
+- **A validator for the system itself:** 22 deterministic checks, including
+  that each hook still blocks what it claims to block.
+
+What that put in this repository: CI with lint, format, strict types, tests
+with a coverage floor, a dependency audit and a full-history secret scan, on
+Actions pinned to commit SHAs; architecture tests that each carry a
+planted-violation control; Hypothesis property tests; a planted secret to
+prove the secret scan can fail; an independent reviewer at every code gate;
+a fresh-machine run; and a context reset at the U3 gate that resumed from
+`aidlc-docs/aidlc-state.md`.
+
+So when I approved the AI's recommended answers in Construction, that was a
+decision about time, not depth. Every answer still had to pass the same
+gates. Evidence for each claim: [docs/engineering-workflow.md](docs/engineering-workflow.md).
+
 ## Repository layout
 
 | Path | What it is |
@@ -158,6 +189,7 @@ stories, vision and technical environment documents.
 | `README.md` | This overview |
 | `docs/vision.md` | AI-DLC input: what is being built, for whom, MVP in and out, open questions |
 | `docs/tech-env.md` | AI-DLC input: stack, local deployment, testing, prohibited libraries, security, example code |
+| `docs/engineering-workflow.md` | The engineering system this project was built inside, with evidence in this repository for each practice |
 | `CLAUDE.md` | AI-DLC v1.0.1 core workflow rules for Claude Code (a copy of `core-workflow.md`) |
 | `.aidlc-rule-details/` | AI-DLC v1.0.1 rule details |
 | `aidlc-docs/` | Everything AI-DLC generates, including `audit.md` and `aidlc-state.md` |

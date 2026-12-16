@@ -1139,3 +1139,12 @@
 **Context**: CONSTRUCTION complete; pre-submission requests
 
 ---
+
+## Resume-note item 1: README section on the user's engineering workflow
+**Timestamp**: 2026-12-16T00:34:23Z
+**User Input**: "do not wait for my review. When both drafts pass your own checks, commit and push them, then do item 2. Log in audit.md that I approved committing before reading the draft; I will review tomorrow and request changes if needed. Item 3 still waits for my key: record that it is blocked and stop."
+**Status**: Approved to commit before review. The user approved committing this first-person text BEFORE reading the draft; the user reviews it on 2026-12-16 and requests changes if needed.
+**AI Response**: Added the README section "The engineering system this run sat inside" (294 words, after "How I worked"), a row for it in Repository layout, and `docs/engineering-workflow.md` (about 1,000 words), which maps each practice of the user's private workspace to evidence in this repository. Every claim about the workspace was read from the workspace's own files (instruction file, verification standard, hook scripts, skills, validator, repository-chores standard); the workspace's first commit is 2026-01-20, so the text says "since January 2026" rather than the user's "12 months". Every claim about this repository cites a file here. Checks before commit, each with a control: a scan for private names (hostnames, IP addresses, private repository names, accounts, tokens) found none and caught a planted hostname and IP; the house dash rule found no em dash or spaced hyphen and caught a planted one; every cited repository path exists and a made-up path was reported missing. Not claimed, for lack of evidence in this repository: that the workspace's stop gate or prose hook ran during the work-laptop sessions.
+**Context**: CONSTRUCTION complete; pre-submission requests
+
+---
