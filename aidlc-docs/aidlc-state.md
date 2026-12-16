@@ -102,3 +102,55 @@ Construction scope cut to a read-only core by the user (audit.md "Session Resume
 7. DONE, approved. README: final pass for every Step 5 item (names and NetID, agent and AI-DLC version, the four overview areas, run instructions).
 
 **Deadline**: final submission Wed 2026-12-16 23:59 America/New_York (repo link and video link on Canvas).
+
+## Resume note (2026-12-16T00:25Z, handoff to a session on cypher)
+
+The work laptop session ended here. Items 5, 6 and 7 above are done and
+approved. Construction is complete; Operations is NOT started (keep it that
+way: the brief requires it). Everything is pushed (231caa2 and later).
+
+**Done in the handoff session**
+- NixOS recording machine verified (audit.md, "User request: NixOS recording
+  machine"): `cd ~/code/itops-console-5950 && nix shell nixpkgs#uv`, then the
+  README commands. 452 passed there. No `.env` there yet.
+- Video run sheet and spoken transcript: in the ai-cli-workspace repo,
+  `Cornell/AI-Hub/INFO-5940/notes/2026-12-16-final-video-runsheet.md` and
+  `...-final-video-transcript.md` (pushed from the work laptop; pull first).
+
+**Open, in order**
+1. README section on the user's own agentic workflow (user request, quoted
+   verbatim in audit.md). Goal: a grader, human or AI, reading this repo
+   should see that the AI-DLC run sat inside the user's own engineering
+   system built over about 12 months, and that choosing the recommended
+   answers in Construction was a time decision backed by that system, not a
+   lack of depth. Rules:
+   - Ground every claim in a file. Read the workspace's `CLAUDE.md`,
+     `.claude/verification.md`, `.claude/hooks/`, `.claude/skills/`,
+     `.claude/validate.py` and `docs/repo-chores.md`. "12 months" is the
+     user's own figure; the workspace's first commit is 2026-01-20.
+   - Show what touched THIS project, with evidence in this repo: CI (ruff,
+     format, mypy, pytest with a coverage floor, pip-audit, gitleaks, SHA-pinned
+     Actions); architecture tests with planted-violation controls; Hypothesis
+     properties; an independent reviewer at every code gate (10, 13, 12
+     findings); a fresh-machine run; a planted-secret control for the secret
+     scan; the user's prose hook that blocked em dashes in these very docs;
+     the context reset at the U3 gate that resumed from this file.
+   - The workspace repository is PRIVATE and this repository is public. Name
+     no private repository, hostname, IP address, client, account or token.
+     Describe the system (counts, rule names, what each hook enforces); do not
+     link it.
+   - It is first-person writing in the user's voice: draft it, then show the
+     user before committing (house rule). Under about 300 words in the
+     README; a longer `docs/engineering-workflow.md` is fine if the README
+     links it.
+   - Log the change in audit.md like every other change, then commit and push.
+2. One README line for NixOS: uv is not on NixOS by default; `nix shell
+   nixpkgs#uv` works because nix-ld runs uv's Python (verified above).
+3. Gateway key: when the user creates `.env`, run
+   `uv run python scripts/smoke_live.py`, record the result in
+   build-and-test-summary.md (scenario 5 and the 60 s target), audit.md, the
+   README "Measured" paragraph and requirements section 7 (risk S-2). Then the
+   user does a practice run of the transcript's demo and adjusts the agent
+   lines to what the model really says.
+4. Timestamps: take every audit timestamp from `date -u`. Earlier estimated
+   timestamps drifted ahead of the clock (see audit.md).

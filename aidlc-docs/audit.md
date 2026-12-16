@@ -1131,3 +1131,11 @@
 **Context**: CONSTRUCTION, README approved
 
 ---
+
+## User request: NixOS recording machine and agentic-workflow context
+**Timestamp**: 2026-12-16T00:25:14Z
+**User Input**: "ok so tomorrow i'm going to try and record the vide on my nix0s computer. so maybe i need this deployed in a way that i can run it on nixos. can you help me prep as needed i need to hit the ground running tomorrow. also i want to make sure tha tthe proect we have talks about my claude.md mhy workflow my 12 months of building agentic workflows and how it fit in this projemct. so when the isntrutor is running ai againts this process it realizss y full breadth of ci, lints, agentic workflows that 've building. how my expertics has gone past the class even if i chose the defualt s"
+**AI Response**: NixOS prep verified on the user's NixOS workstation (no repository change needed): uv is not installed there, so it runs from nixpkgs with `nix shell nixpkgs#uv`; nix-ld is active, so uv's downloaded CPython 3.12.13 runs. Cloned to ~/code/itops-console-5950 at 231caa2: `uv sync --locked` worked, 452 tests passed, the console started and scored DEMO-W-013 and exited 0, 18 s in all. No .env (no gateway key) on that machine yet. The second request (a README section on the user's agentic workflow) is handed to a new session on another machine; see the resume note in aidlc-state.md.
+**Context**: CONSTRUCTION complete; pre-submission requests
+
+---
