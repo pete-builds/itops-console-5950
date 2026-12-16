@@ -40,7 +40,7 @@ files. Nothing is estimated.
 | 3. U3 agent loop through the registry to the engine | 1 passed | Pass |
 | 4. Prompt injection across units (MS-4) | 2 passed (`test_chat.py::test_ms4_*`, `test_fleet_and_startup.py::test_ms4_*`) | Pass |
 | 5. Live gateway smoke test (risk S-2) | **Not run: no gateway key.** `smoke_live.py` exited 2 with "no LLM_API_KEY configured; nothing to test" | Not run |
-| 6. Fresh-machine README test (US-5.1) | Not run yet: scheduled after this gate, on a second machine | Not run |
+| 6. Fresh-machine README test (US-5.1) | Run after the gate, 2026-12-16T00:25Z, on cypher (second Mac, never set up for this project, uv 0.10.4), README steps only, empty uv cache: clone, `uv sync --locked`, session, tests in 21 s total; 452 passed. Rerun with no Python on the machine: uv downloaded CPython 3.12.12 itself, 452 passed, 20 s. One README defect: the sample session showed "Selected ..." before the baseline results; fixed to match the real output | Pass (well under the 15 min target, NFR-Q-8) |
 
 Risk S-2 (tool calling through the gateway) stays open until scenario 5 runs.
 Every agent test uses a scripted model, so no test has yet shown that the
@@ -89,5 +89,5 @@ Contract tests: N/A (one process, no services). End-to-end: scenarios 2 to
 |---|---|
 | Build | Success |
 | Automated tests | Pass (452 of 452; every scenario that can run offline passes) |
-| Open items | Scenario 5 and the 60 s target (need `LLM_BASE_URL` and `LLM_API_KEY` in `.env`); scenario 6 (second machine) |
+| Open items | Scenario 5 and the 60 s target (need `LLM_BASE_URL` and `LLM_API_KEY` in `.env`) |
 | Ready for Operations | Yes for everything offline. The live gateway check (risk S-2) is still open and is also needed for the demo video |

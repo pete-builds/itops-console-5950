@@ -4,7 +4,7 @@
 - **Project Name**: itops-console
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-17T19:05:00Z
-- **Current Stage**: CONSTRUCTION, Build and Test: run complete 2026-12-16T00:05Z, awaiting approval. See "Resume note" below.
+- **Current Stage**: CONSTRUCTION complete (Build and Test approved 2026-12-16T00:15Z). Now: fresh-machine README test, carry-back, README final pass. See "Resume note" below.
 - **AI-DLC Version**: v1.0.1
 - **Rule Details Directory**: `.aidlc-rule-details/`
 
@@ -65,7 +65,7 @@ Construction scope cut to a read-only core by the user (audit.md "Session Resume
 - [x] NFR Design - EXECUTE (per unit; U1, U2, U3 done)
 - [-] Infrastructure Design - SKIP (local only, no cloud)
 - [x] Code Generation - EXECUTE (stakeholder gate cleared 2026-12-15; U1, U2, U3 done)
-- [ ] Build and Test (EXECUTE): all checks run 2026-12-16T00:05Z, summary written, AWAITING APPROVAL (then: fresh-machine README test on a second machine, per the user 2026-12-15)
+- [x] Build and Test (EXECUTE): all checks run 2026-12-16T00:05Z, approved 2026-12-16T00:15Z; live gateway smoke test still open (no key) (then: fresh-machine README test on a second machine, per the user 2026-12-15)
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations (placeholder)
@@ -97,7 +97,7 @@ Construction scope cut to a read-only core by the user (audit.md "Session Resume
 4. Stop after Build and Test approval. Do not continue to Operations (final project brief).
 
 **After Build and Test**
-5. Fresh-machine README test (user request 2026-12-15): on a second machine (cypher or the NixOS box), clone, `uv sync --locked`, run the tests and the demo from the README alone; fix anything missing through the workflow.
+5. DONE 2026-12-16T00:25Z (cypher, 21 s, 452 passed; README sample session fixed). Fresh-machine README test (user request 2026-12-15): on a second machine (cypher or the NixOS box), clone, `uv sync --locked`, run the tests and the demo from the README alone; fix anything missing through the workflow.
 6. Carry-back (final project Step 4): execute `aidlc-docs/construction/plans/carry-back-plan.md` after the user approves it (requirements, stories, story map, and a dated "Changes after Construction" section in docs/vision.md and docs/tech-env.md).
 7. README: final pass for every Step 5 item (names and NetID, agent and AI-DLC version, the four overview areas, run instructions).
 

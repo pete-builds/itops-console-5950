@@ -1069,3 +1069,20 @@
 **Context**: CONSTRUCTION, Build and Test, Step 9
 
 ---
+
+## Build and Test Stage: Approval
+**Timestamp**: 2026-12-16T00:15:00Z
+**User Input**: "approved, keep moving"
+**Status**: Approved
+**AI Response**: Build and Test marked complete. Per the resume note, not continuing to Operations. Next: the fresh-machine README test on a second machine (cypher), then the carry-back plan, then the README final pass.
+**Context**: CONSTRUCTION, Build and Test approved
+
+---
+
+## Fresh-machine README test (integration scenario 6)
+**Timestamp**: 2026-12-16T00:25:00Z
+**User Input**: (none; user request of 2026-12-15, run under "keep moving")
+**AI Response**: Ran on cypher, a second Mac never set up for this project (uv 0.10.4), following README "Run the product" steps 1 to 4 only, from a fresh clone of c399059 with an empty uv cache. Install, settings template, a scripted session (devices, device demo-ws-003, a question in scoring-only mode, device demo-ws-013, help, quit) and the test suite all worked: 452 passed, 21 s total. A second run with no Python on the machine (empty uv Python directory, managed Python only) confirmed uv downloads CPython 3.12.12 itself; 452 passed, 20 s. One defect: the README sample session printed "Selected ..." before the baseline results and omitted the session and fetch lines; README sample corrected to the real output. The agent part of the sample is still unverified (no gateway key). Temporary directories on cypher deleted.
+**Context**: CONSTRUCTION, after Build and Test
+
+---

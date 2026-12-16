@@ -173,10 +173,14 @@ A short session:
 ```text
 [no device] > devices                     # numbered list of in-scope devices
 [no device] > device demo-ws-003          # or a number from the list, a serial or a person
-Selected DEMO-W-003 (demo-ws-003).
+--- session 6ebde9cd9f470bc7 for DEMO-W-003 ---
+[console] fetching evidence and scoring DEMO-W-003 ...
 [console] baseline results (computed by code):
+  device DEMO-W-003 (demo-ws-003), windows 11 24H2, class personal_productivity (from k2)
   status: not certified
+  ...
   - endpoint protection: NO DATA: agent missing or broken
+Selected DEMO-W-003 (demo-ws-003).
 [DEMO-W-003] > why is this device not certified?
 [agent step 1] calling: endpoint_protection_status, list_remediation_catalog
   -> endpoint_protection_status {"device_id": "DEMO-W-003"}
