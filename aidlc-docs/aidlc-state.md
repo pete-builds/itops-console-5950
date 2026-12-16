@@ -4,7 +4,7 @@
 - **Project Name**: itops-console
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-17T19:05:00Z
-- **Current Stage**: CONSTRUCTION complete (Build and Test approved 2026-12-16T00:08Z). Fresh-machine test, carry-back and README pass done; README awaiting approval. Open: live gateway smoke test (needs a key), video. See "Resume note" below.
+- **Current Stage**: CONSTRUCTION complete (Build and Test approved 2026-12-16T00:08Z). Fresh-machine test, carry-back and README pass done; README approved. Open: live gateway smoke test (needs a key), video. See "Resume note" below.
 - **AI-DLC Version**: v1.0.1
 - **Rule Details Directory**: `.aidlc-rule-details/`
 
@@ -78,7 +78,7 @@ Construction scope cut to a read-only core by the user (audit.md "Session Resume
 - **Risk to carry into requirements.md**: the engine's new connectors and evidence tool may have to follow the forthcoming agent-core MCP template, with timing unknown. The console depends only on the MCP tool contract and recorded responses (Q14 = A), which insulates it. Topics for the call: build against the current itops-mcp or wait for the template; who builds the connectors; whether the class demo can run on fixtures alone.
 - **Resolved decision (2026-11-19)**: class project keeps the real-engine plan (Q14 = A); the stakeholder check-in gates all code. Q15 = A. Q16 = A. Q17 = A. Q18 = A. Q19 = A. Q20 = B (device list from the read server plus free text; code-side identity resolution). Q21 = C (assumption confirmed). Q22 = A. Q23 = B. Q24 = drop offline mode (gateway-only Claude; deviation from vision feature 13 and tech-env Ollama row). Q25 = N/A, Q26 resolved by Q24 (gateway path only). Q27 = A. Q28 = A. Q29 = A, Q30 = B, Q31 = B. requirements.md generated; awaiting approval. Next: User Stories (three personas, user-facing).
 - **Session 2026-11-24**: Application Design (Q6-Q9 = A) and Units Generation (Q1-Q5 = A) completed and approved; Inception complete. Questions were answered through multiple-choice dialogs; each answer is in its `[Answer]:` tag and in audit.md.
-- **Last updated**: 2026-12-16T00:15:00Z
+- **Last updated**: 2026-12-16T00:17:33Z
 
 ## Resume note (2026-12-16, context reset after the U3 code gate)
 
@@ -99,6 +99,6 @@ Construction scope cut to a read-only core by the user (audit.md "Session Resume
 **After Build and Test**
 5. DONE 2026-12-16T00:10Z (cypher, 21 s, 452 passed; README sample session fixed). Fresh-machine README test (user request 2026-12-15): on a second machine (cypher or the NixOS box), clone, `uv sync --locked`, run the tests and the demo from the README alone; fix anything missing through the workflow.
 6. DONE, approved 2026-12-16T00:14Z. Carry-back (final project Step 4): execute `aidlc-docs/construction/plans/carry-back-plan.md` after the user approves it (requirements, stories, story map, and a dated "Changes after Construction" section in docs/vision.md and docs/tech-env.md).
-7. DONE, AWAITING APPROVAL (see audit.md). README: final pass for every Step 5 item (names and NetID, agent and AI-DLC version, the four overview areas, run instructions).
+7. DONE, approved. README: final pass for every Step 5 item (names and NetID, agent and AI-DLC version, the four overview areas, run instructions).
 
 **Deadline**: final submission Wed 2026-12-16 23:59 America/New_York (repo link and video link on Canvas).
